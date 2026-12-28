@@ -54,6 +54,18 @@ services:
       SMTP_FROM_EMAIL: "${SMTP_FROM_EMAIL:-}"
       SMTP_USER: "${SMTP_USER:-}"
       SMTP_PASSWORD: "${SMTP_PASSWORD:-}"
+      OIDC_AUTH_ENABLED: "${OIDC_AUTH_ENABLED:-false}"
+      OIDC_CONFIGURATION_URL: "${OIDC_CONFIGURATION_URL:-}"
+      OIDC_CLIENT_ID: "${OIDC_CLIENT_ID:-}"
+      OIDC_CLIENT_SECRET: "${OIDC_CLIENT_SECRET:-}"
+      OIDC_PROVIDER_NAME: "${OIDC_PROVIDER_NAME:-OAuth}"
+      # Mealie defaults this to true, which lets anyone the provider accepts create an account.
+      OIDC_SIGNUP_ENABLED: "${OIDC_SIGNUP_ENABLED:-false}"
+      # OIDC_USER_GROUP and OIDC_ADMIN_GROUP are left out: Mealie treats a blank value as a
+      # required group and refuses every sign-in.
+      LDAP_AUTH_ENABLED: "false"
+      # Keep off: ui-proxy forwards identity headers from visitors, so they could be forged.
+      REVERSE_PROXY_AUTH_ENABLED: "false"
     volumes:
       - mealie-data:/app/data
     healthcheck:

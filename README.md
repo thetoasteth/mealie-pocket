@@ -66,6 +66,29 @@ To turn it on, add these in Pockets **Runtime variables**, then restart the Pock
 
 For other providers, use the SMTP details they give you. To check that it works, send a test email from Mealie's **Site Settings** page as an admin.
 
+## Signing in with Google or another OIDC service
+
+This is optional and off by default. It adds a sign-in button for any OpenID Connect (OIDC) service, such as Google, Authentik, or Keycloak. Password sign-in keeps working.
+
+1. Decide which address people will use to open Mealie, for example `https://my-mac.example.ts.net:18805`. Google only accepts `https` addresses, except for `localhost`.
+2. In your OIDC service, register Mealie as a confidential web application. Set the redirect URI to that address followed by `/login`. For Google, create an **OAuth client ID** of type **Web application** in the [Google Cloud Console](https://console.cloud.google.com/).
+3. Add these in Pockets **Runtime variables**, then restart the Pocket:
+
+| Variable | Value for Google |
+| --- | --- |
+| `BASE_URL` | The address from step 1, without `/login` |
+| `OIDC_AUTH_ENABLED` | `true` |
+| `OIDC_CONFIGURATION_URL` | `https://accounts.google.com/.well-known/openid-configuration` |
+| `OIDC_CLIENT_ID` | The client ID from step 2 |
+| `OIDC_CLIENT_SECRET` | The client secret from step 2 |
+| `OIDC_PROVIDER_NAME` | `Google` |
+
+The button only works when Mealie is opened at the `BASE_URL` address, because that is where the service sends people back to.
+
+People need a Mealie account with the same email address, and the service must mark that email as verified. To create accounts automatically instead, set `OIDC_SIGNUP_ENABLED` to `true`. Anyone your service lets in can then join, so only do this with a service you control.
+
+LDAP and reverse proxy sign-in are turned off in this Pocket.
+
 ## Runtime variables
 
 All variables are optional.
@@ -73,7 +96,7 @@ All variables are optional.
 | Variable | Kind | Default | Purpose |
 | --- | --- | --- | --- |
 | `TZ` | `plain` | `UTC` | Server timezone (IANA name, e.g. `America/New_York`) for scheduled tasks and meal planning |
-| `BASE_URL` | `plain` | `http://localhost:9000` | Address used in invitation links, password resets, and notifications. Set it to your Pocket's own address if you use these |
+| `BASE_URL` | `plain` | `http://localhost:9000` | Address used in invitation links, password resets, notifications, and OIDC sign-in. Set it to your Pocket's own address if you use these |
 | `ALLOW_SIGNUP` | `plain` | `false` | Allow registration without an invitation |
 | `DEFAULT_GROUP` | `plain` | `Home` | Default group for new users |
 | `DEFAULT_HOUSEHOLD` | `plain` | `Family` | Default household for new users |
@@ -85,6 +108,12 @@ All variables are optional.
 | `SMTP_AUTH_STRATEGY` | `plain` | `TLS` | `TLS`, `SSL`, or `NONE` |
 | `SMTP_USER` | `plain` | *(empty)* | SMTP username |
 | `SMTP_PASSWORD` | `secret` | *(empty)* | SMTP password |
+| `OIDC_AUTH_ENABLED` | `plain` | `false` | Turn on OIDC sign-in. See [Signing in with Google or another OIDC service](#signing-in-with-google-or-another-oidc-service) |
+| `OIDC_CONFIGURATION_URL` | `plain` | *(empty)* | Your OIDC service's discovery URL |
+| `OIDC_CLIENT_ID` | `plain` | *(empty)* | OIDC client ID |
+| `OIDC_CLIENT_SECRET` | `secret` | *(empty)* | OIDC client secret |
+| `OIDC_PROVIDER_NAME` | `plain` | `OAuth` | Name shown on the sign-in button |
+| `OIDC_SIGNUP_ENABLED` | `plain` | `false` | Create accounts for new people who sign in through OIDC |
 
 ## Storage
 

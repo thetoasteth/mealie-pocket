@@ -27,7 +27,7 @@ runtimeVariables:
     purpose: Server timezone for scheduled tasks and meal planning (IANA name, e.g. America/New_York; default UTC).
   - name: BASE_URL
     kind: plain
-    purpose: External base URL used for invitation links, password resets, and notifications (default http://localhost:9000).
+    purpose: External base URL used for invitation links, password resets, notifications, and OIDC sign-in (default http://localhost:9000).
   - name: ALLOW_SIGNUP
     kind: plain
     purpose: Allow open user registration without an invite token (true or false; default false).
@@ -58,6 +58,24 @@ runtimeVariables:
   - name: SMTP_PASSWORD
     kind: secret
     purpose: Optional SMTP authentication password.
+  - name: OIDC_AUTH_ENABLED
+    kind: plain
+    purpose: Optional sign-in through an OpenID Connect service such as Google, Authentik, or Keycloak (true or false; default false). Also set BASE_URL to your Pocket's own address.
+  - name: OIDC_CONFIGURATION_URL
+    kind: plain
+    purpose: Discovery URL of your OIDC service (e.g. https://accounts.google.com/.well-known/openid-configuration).
+  - name: OIDC_CLIENT_ID
+    kind: plain
+    purpose: Client ID your OIDC service gave you for Mealie.
+  - name: OIDC_CLIENT_SECRET
+    kind: secret
+    purpose: Client secret your OIDC service gave you for Mealie.
+  - name: OIDC_PROVIDER_NAME
+    kind: plain
+    purpose: Name shown on the OIDC sign-in button (default OAuth).
+  - name: OIDC_SIGNUP_ENABLED
+    kind: plain
+    purpose: Create a Mealie account for anyone who signs in through OIDC without one (true or false; default false).
   - name: AI_API_KEY
     kind: secret
     purpose: Optional API key for direct AI features (clarifying questions, step generation, and meal type suggestions) when your Mealie AI provider requires authentication; leave blank for keyless local servers like Ollama or LM Studio.

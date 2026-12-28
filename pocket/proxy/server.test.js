@@ -2469,3 +2469,181 @@ describe("Meal types for random meals", () => {
     assert.deepEqual(mealTypesOfRecipe(db.recipes.get("imported")), ["drink"]);
   });
 });
+
+describe("username shown when there is no full name", () => {
+  const ID = "11111111-2222-3333-4444-555555555555";
+  let upstream;
+  let proxy;
+  let proxyPort;
+  let dataDir;
+  let user;
+  let saved;
+  let events;
+  let memberReads;
+
+  const comments = () => [
+    { id: "c1", text: "Tasty", user },
+    { id: "c2", text: "Too salty", user: { id: "u2", username: "ann", fullName: "Ann Lee" } },
+  ];
+
+  before(async () => {
+    upstream = http.createServer((req, res) => {
+      const chunks = [];
+      req.on("data", (c) => chunks.push(c));
+      req.on("end", () => {
+        const route = `${req.method} ${new URL(req.url, "http://mealie.local").pathname}`;
+        let body = { detail: "Not found" };
+        if (route === "GET /api/users/self") body = user;
+        else if (route === "GET /api/groups/members" || route === "GET /api/households/members") {
+          if (route.includes("groups")) memberReads += 1;
+          body = { page: 1, items: [user, { id: "u2", username: "ann", fullName: "Ann Lee" }] };
+        } else if (route === "GET /api/recipes/soup" || route === "PUT /api/recipes/soup") {
+          body = { slug: "soup", name: "Soup", comments: comments() };
+        } else if (route === "GET /api/recipes/soup/comments") {
+          body = comments();
+        } else if (route === "POST /api/comments") {
+          body = comments()[0];
+        } else if (route === "GET /api/recipes/timeline/events") {
+          body = { page: 1, items: events };
+        } else if (route === "GET /api/recipes/timeline/events/e1") {
+          body = events[0];
+        } else if (route === `PUT /api/users/${ID}`) {
+          saved = JSON.parse(Buffer.concat(chunks).toString("utf8"));
+          body = { message: "User updated" };
+        }
+        const gzip = /gzip/.test(req.headers["accept-encoding"] || "");
+        const out = Buffer.from(JSON.stringify(body));
+        res.writeHead(200, {
+          "Content-Type": "application/json",
+          ...(gzip ? { "Content-Encoding": "gzip" } : {}),
+        });
+        res.end(gzip ? zlib.gzipSync(out) : out);
+      });
+    });
+    const upstreamPort = await listen(upstream);
+    dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "pocket-names-"));
+    proxy = createProxyServer({
+      upstreamUrl: `http://127.0.0.1:${upstreamPort}`,
+      cssContent: "/* css */",
+      dataDir,
+    });
+    proxyPort = await listen(proxy);
+  });
+
+  after(async () => {
+    await close(proxy);
+    await close(upstream);
+    fs.rmSync(dataDir, { recursive: true, force: true });
+  });
+
+  beforeEach(() => {
+    user = { id: ID, username: "bob", fullName: "", email: "bob@example.com" };
+    saved = null;
+    events = [];
+    memberReads = 0;
+  });
+
+  async function getJson(reqPath, headers) {
+    const res = await fetch(`http://127.0.0.1:${proxyPort}${reqPath}`, { headers });
+    return res.json();
+  }
+
+  async function saveProfile(update) {
+    const res = await fetch(`http://127.0.0.1:${proxyPort}/api/users/${ID}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json", Authorization: "Bearer t" },
+      body: JSON.stringify({ ...user, ...update }),
+    });
+    assert.equal(res.status, 200);
+    return saved;
+  }
+
+  it("fills in the username when the full name is empty, blank or missing", async () => {
+    for (const fullName of ["", "  ", null, undefined]) {
+      user.fullName = fullName;
+      assert.equal((await getJson("/api/users/self")).fullName, "bob");
+    }
+    const plain = await getJson("/api/users/self", { "Accept-Encoding": "identity" });
+    assert.equal(plain.fullName, "bob");
+  });
+
+  it("keeps a full name that is set", async () => {
+    user.fullName = "Bob Ray";
+    assert.equal((await getJson("/api/users/self")).fullName, "Bob Ray");
+  });
+
+  it("fills in group members but not the member list with a username column", async () => {
+    const names = async (reqPath) => (await getJson(reqPath)).items.map((u) => u.fullName);
+    assert.deepEqual(await names("/api/groups/members?perPage=-1"), ["bob", "Ann Lee"]);
+    assert.deepEqual(await names("/api/households/members"), ["", "Ann Lee"]);
+  });
+
+  it("does not save the filled-in username as the full name", async () => {
+    const update = await saveProfile({ username: "robert", fullName: "bob" });
+    assert.equal(update.username, "robert");
+    assert.equal(update.fullName, "");
+    assert.equal(update.email, "bob@example.com");
+  });
+
+  it("saves a full name the user typed", async () => {
+    assert.equal((await saveProfile({ fullName: "Bob Ray" })).fullName, "Bob Ray");
+    user.fullName = "Bob Ray";
+    assert.equal((await saveProfile({ fullName: "bob" })).fullName, "bob");
+  });
+
+  it("names comment authors in recipes, saved recipes, comment lists and new comments", async () => {
+    const authors = (list) => list.map((c) => c.user.fullName);
+    assert.deepEqual(authors((await getJson("/api/recipes/soup")).comments), ["bob", "Ann Lee"]);
+    assert.deepEqual(authors(await getJson("/api/recipes/soup/comments")), ["bob", "Ann Lee"]);
+    const send = async (method, reqPath) => {
+      const res = await fetch(`http://127.0.0.1:${proxyPort}${reqPath}`, {
+        method,
+        headers: { "Content-Type": "application/json" },
+        body: "{}",
+      });
+      return res.json();
+    };
+    assert.deepEqual(authors((await send("PUT", "/api/recipes/soup")).comments), ["bob", "Ann Lee"]);
+    assert.equal((await send("POST", "/api/comments")).user.fullName, "bob");
+  });
+
+  it("fills the gap in timeline sentences, wherever the language puts the name", async () => {
+    const event = (subject, eventType = "info", userId = ID) => ({ subject, eventType, userId });
+    events = [
+      event(" made this for dinner"),
+      event(" made this", "comment"),
+      event("Ο/η  έφτιαξε αυτό για βραδινό"),
+      event("הוכן לארוחת ערב על ידי "),
+      event("ezt  készítette el", "comment"),
+      event(" made this for lunch", "info", "u2"),
+    ];
+    const { items } = await getJson("/api/recipes/timeline/events?page=1");
+    assert.deepEqual(
+      items.map((e) => e.subject),
+      [
+        "bob made this for dinner",
+        "bob made this",
+        "Ο/η bob έφτιαξε αυτό για βραδινό",
+        "הוכן לארוחת ערב על ידי bob",
+        "ezt bob készítette el",
+        "Ann Lee made this for lunch",
+      ]
+    );
+    assert.equal(memberReads, 1);
+    const one = await getJson("/api/recipes/timeline/events/e1");
+    assert.equal(one.subject, "bob made this for dinner");
+  });
+
+  it("leaves other timeline text alone", async () => {
+    const texts = ["Ann Lee made this for dinner", "Made  this twice ", "Ο/η Ann έφτιαξε αυτό"];
+    events = texts.map((subject) => ({ subject, eventType: "comment", userId: ID }));
+    events.push({ subject: " Recipe Created", eventType: "system", userId: ID });
+    events.push({ subject: "", eventType: "comment", userId: ID });
+    const { items } = await getJson("/api/recipes/timeline/events");
+    assert.deepEqual(items.map((e) => e.subject), [...texts, " Recipe Created", ""]);
+    assert.equal(memberReads, 0);
+
+    events = [{ subject: " made this", eventType: "comment", userId: "gone" }];
+    assert.equal((await getJson("/api/recipes/timeline/events")).items[0].subject, " made this");
+  });
+});

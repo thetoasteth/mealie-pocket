@@ -77,6 +77,16 @@ const RECIPE_AI_CREATE_JSON_PATH = "/api/recipes/create/ai";
 const RECIPE_AI_CREATE_STREAM_PATH = "/api/recipes/create/ai/stream";
 const PARSER_PATHS = new Set(["/api/parser/ingredient", "/api/parser/ingredients"]);
 const PROVIDER_TEST_RE = /^\/api\/groups\/ai-providers\/providers(?:\/([^/]+))?\/test$/;
+// Mealie's pages show only the full name from these, so a user without one looks nameless.
+// Admin and household member lists are left alone: they show the username in its own column.
+const USER_NAME_ROUTE_RE = /^\/api\/(?:users\/self|groups\/members(?:\/[^/]+)?)$/;
+// Comments carry their author, both on their own and inside a recipe.
+const COMMENT_ROUTE_RE = /^\/api\/(?:comments(?:\/[^/]+)?|recipes\/[^/]+(?:\/comments)?)$/;
+const TIMELINE_ROUTE_RE = /^\/api\/recipes\/timeline\/events(?:\/[^/]+)?$/;
+// Where Mealie leaves a gap when it writes "{name} made this for dinner" without a name. Every
+// translation starts with the name, except in Greek, Hebrew and one Hungarian sentence.
+const TIMELINE_NAME_GAP_RE = /^(?=\s)|^(?:Ο\/η|ezt) (?= )|על ידי $/;
+const USER_UPDATE_ROUTE_RE = /^\/api\/users\/([0-9a-f-]{36})$/i;
 const POCKET_ENRICH_ROUTE_RE =
   /^\/__pocket\/api\/recipes\/([^/]+)\/enrich\/(preview|apply|questions|generate-steps)$/;
 const POCKET_MEAL_TYPES_ROUTE_RE = /^\/__pocket\/api\/meal-types(?:\/(suggest|apply|dismiss))?$/;
@@ -107,6 +117,33 @@ function isHtmlContentType(headerValue) {
 function isJsonContentType(headerValue) {
   const ct = normalizeContentType(headerValue);
   return ct === "application/json" || ct.endsWith("+json");
+}
+
+function hasBlankFullName(user) {
+  return typeof user.fullName !== "string" || !user.fullName.trim();
+}
+
+// Shows the username wherever the full name is blank. Accepts users, comments, recipes with
+// comments, or a list or page of any of them.
+function fillBlankFullNames(data) {
+  let changed = false;
+  const fill = (user) => {
+    if (user && typeof user === "object" && user.username && hasBlankFullName(user)) {
+      user.fullName = user.username;
+      changed = true;
+    }
+  };
+  for (const item of listItems(data)) {
+    fill(item);
+    fill(item?.user);
+    if (Array.isArray(item?.comments)) item.comments.forEach((comment) => fill(comment?.user));
+  }
+  return changed;
+}
+
+function listItems(data) {
+  if (Array.isArray(data)) return data;
+  return Array.isArray(data?.items) ? data.items : [data];
 }
 
 function isEventStreamContentType(headerValue) {
@@ -1945,6 +1982,49 @@ function createProxyServer({ upstreamUrl, cssContent, uiJsContent, assetsDir, da
     return false;
   }
 
+  // Timeline sentences are stored with the full name already in them, so a blank one leaves a gap.
+  async function fillTimelineNames(data, authHeaders) {
+    const events = listItems(data).filter(
+      (event) =>
+        event &&
+        event.eventType !== "system" &&
+        typeof event.subject === "string" &&
+        TIMELINE_NAME_GAP_RE.test(event.subject)
+    );
+    if (events.length === 0) return false;
+    const members = await upstreamClient.requestJson(
+      "GET",
+      "/api/groups/members?page=1&perPage=-1",
+      authHeaders
+    );
+    if (members.statusCode !== 200 || !Array.isArray(members.json?.items)) return false;
+    fillBlankFullNames(members.json);
+    const names = new Map(members.json.items.map((user) => [user.id, user.fullName]));
+    let changed = false;
+    for (const event of events) {
+      const name = names.get(event.userId);
+      if (!name) continue;
+      event.subject = event.subject.replace(TIMELINE_NAME_GAP_RE, (before) => before + name);
+      changed = true;
+    }
+    return changed;
+  }
+
+  // Mealie's profile form sends back the username we filled in as the full name. Saving it
+  // would leave the old name showing after a username change, so store it as blank instead.
+  async function keepBlankFullName(bodyBuf, userId, authHeaders) {
+    try {
+      const update = JSON.parse(bodyBuf.toString("utf8"));
+      if (!update || !update.fullName) return bodyBuf;
+      const user = await upstreamClient.getCurrentUser(authHeaders);
+      if (!user || user.id !== userId || !hasBlankFullName(user)) return bodyBuf;
+      if (update.fullName !== user.username) return bodyBuf;
+      return Buffer.from(JSON.stringify({ ...update, fullName: "" }), "utf8");
+    } catch {
+      return bodyBuf;
+    }
+  }
+
   const server = http.createServer((req, res) => {
     const parsedUrl = new URL(req.url || "/", "http://pocket.local");
 
@@ -2029,6 +2109,14 @@ function createProxyServer({ upstreamUrl, cssContent, uiJsContent, assetsDir, da
     const isAiCreateStream = isPost && parsedUrl.pathname === RECIPE_AI_CREATE_STREAM_PATH;
     const isParserRequest = isPost && PARSER_PATHS.has(parsedUrl.pathname);
     const providerTestMatch = isPost ? PROVIDER_TEST_RE.exec(parsedUrl.pathname) : null;
+    const isTimelineRequest = req.method === "GET" && TIMELINE_ROUTE_RE.test(parsedUrl.pathname);
+    const isUserNameRequest =
+      isTimelineRequest ||
+      (req.method === "GET" && USER_NAME_ROUTE_RE.test(parsedUrl.pathname)) ||
+      (["GET", "POST", "PUT", "PATCH"].includes(req.method) &&
+        COMMENT_ROUTE_RE.test(parsedUrl.pathname));
+    const userUpdateMatch =
+      req.method === "PUT" ? USER_UPDATE_ROUTE_RE.exec(parsedUrl.pathname) : null;
 
     let parserReqMeta = null;
 
@@ -2081,6 +2169,12 @@ function createProxyServer({ upstreamUrl, cssContent, uiJsContent, assetsDir, da
 
           const shouldHandleProviderTest =
             Boolean(providerTestMatch) && isJsonContentType(upstreamRes.headers["content-type"]);
+
+          const shouldFillUserNames =
+            isUserNameRequest &&
+            statusCode >= 200 &&
+            statusCode < 300 &&
+            isJsonContentType(upstreamRes.headers["content-type"]);
 
           if (shouldHandleCreateStream || shouldHandleAiCreateStream) {
             const responseHeaders = filterResponseHeaders(upstreamRes.headers);
@@ -2168,7 +2262,8 @@ function createProxyServer({ upstreamUrl, cssContent, uiJsContent, assetsDir, da
             shouldHandleCreateJson ||
             shouldHandleAiCreateJson ||
             shouldHandleParserJson ||
-            shouldHandleProviderTest
+            shouldHandleProviderTest ||
+            shouldFillUserNames
           ) {
             const chunks = [];
             let totalBytes = 0;
@@ -2207,7 +2302,14 @@ function createProxyServer({ upstreamUrl, cssContent, uiJsContent, assetsDir, da
                 if (decoded) {
                   const data = JSON.parse(decoded.buffer.toString("utf8"));
 
-                  if (shouldHandleCreateJson && typeof data === "string" && data.trim()) {
+                  if (shouldFillUserNames) {
+                    const changed = isTimelineRequest
+                      ? await fillTimelineNames(data, authHeaders)
+                      : fillBlankFullNames(data);
+                    if (changed) {
+                      outBuffer = encodeBody(Buffer.from(JSON.stringify(data), "utf8"), decoded.codec);
+                    }
+                  } else if (shouldHandleCreateJson && typeof data === "string" && data.trim()) {
                     const slug = data.trim();
                     await upstreamClient.fixImportedRecipeIngredients(slug, authHeaders);
                     void logAutoRecipeImport(slug, authHeaders, Date.now() - requestStartedAt, "enrich_auto");
@@ -2420,6 +2522,29 @@ function createProxyServer({ upstreamUrl, cssContent, uiJsContent, assetsDir, da
           res.writeHead(400, { "Content-Type": "text/plain; charset=utf-8" });
         }
         res.end("Bad request");
+      });
+      return;
+    }
+
+    if (userUpdateMatch) {
+      const reqChunks = [];
+      let reqTotal = 0;
+      req.on("data", (chunk) => {
+        reqTotal += chunk.length;
+        if (reqTotal <= MAX_POCKET_API_BODY_BYTES) reqChunks.push(chunk);
+      });
+      req.on("end", async () => {
+        if (reqTotal > MAX_POCKET_API_BODY_BYTES) {
+          sendJson(res, 413, { message: "Request body too large" });
+          return;
+        }
+        const bodyBuf = await keepBlankFullName(
+          Buffer.concat(reqChunks),
+          userUpdateMatch[1],
+          authHeaders
+        );
+        requestHeaders["content-length"] = String(bodyBuf.length);
+        forwardToUpstream(bodyBuf);
       });
       return;
     }

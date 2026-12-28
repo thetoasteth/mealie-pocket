@@ -42,3 +42,5 @@
 - Shorten the README to features, install steps, and settings
 - Mention the enhanced desktop and mobile UI in the README
 - Explain how to set up email when an invitation cannot be sent, and offer the invite link to copy
+- Show the username when a profile has no full name
+- Show the username on recipe comments and timeline entries when there is no full name

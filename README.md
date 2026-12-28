@@ -12,39 +12,19 @@
 
 A [Pockets](https://github.com/runpockets/pockets) version of [Mealie](https://github.com/mealie-recipes/mealie), the self-hosted recipe manager, meal planner, and shopping list created by [Hayden (hay-kot)](https://github.com/hay-kot) and the Mealie contributors.
 
-This Pocket runs the official, unmodified Mealie v3.33.0 container image. A small proxy in front of it adds the Pockets Edition design, meal types for the planner, and optional AI tools. Mealie's own source code is not copied or forked here.
+It runs the official Mealie v3.33.0 image, with a small proxy in front that adds the Pockets Edition features.
 
 <p align="center">
   <img src="docs/recipes-desktop.jpg" alt="Recipes page on desktop in Mealie Pockets Edition" width="74%"> <img src="docs/recipes-mobile.jpg" alt="Recipes page on a phone in Mealie Pockets Edition" width="24.2%">
 </p>
 
-## What comes from Mealie
+## What Pockets Edition adds
 
-Recipe import from a URL, the recipe editor, meal planner, shopping lists, cookbooks, households, user accounts, translations, and the REST API are all Mealie. See the [Mealie documentation](https://docs.mealie.io/) for how to use them.
+- **Custom design:** dark and light themes, and a new recipe page layout.
+- **Meal types:** sort recipes into breakfast, lunch, dinner and so on, so the meal planner's random picks suit the meal.
+- **AI tools (optional):** add ingredient links, timers, tags and categories to recipes, or write missing steps. You approve changes first and can undo them from the AI Feed.
 
-## What Pockets Edition changes and adds
-
-### Design
-
-- **Themes:** a dark editorial theme with Mealie orange accents and a crisp light theme, with restyled buttons, filters, recipe cards, and sidebar.
-- **Recipe page:** on desktop, the title sits beside the whole, uncropped photo. Phones get a full-width photo and compact details.
-
-### Meal types
-
-Mealie picks random meals from all of your recipes unless you add rules. The **Meal types** button in the meal planner sorts recipes into breakfast, lunch, dinner and so on, and adds the rules for you.
-
-- AI can suggest meals for unsorted recipes. You review the suggestions before anything is saved, or pick meals yourself without AI.
-- Meal types are ordinary Mealie categories, and existing ones such as `Supper` or `Smoothie` are recognized (English names only).
-- Rules you wrote or edited are never changed.
-
-### AI tools (optional)
-
-These need an AI provider configured in Mealie. Everything else works without one.
-
-- **Enrich a recipe:** link ingredients to steps, add step timers, parse ingredients, and suggest tags and categories. You preview the changes and choose which to apply.
-- **Write missing steps:** for recipes with no instructions, AI asks a few clarifying questions and drafts the steps for you to review.
-- **AI Feed:** a log of AI activity, with one-click revert for changes you applied.
-- **Prompts:** Pockets Edition defaults are added to Mealie's AI prompt settings when those prompts have not been customized.
+Everything else is standard Mealie. See the [Mealie documentation](https://docs.mealie.io/).
 
 ## Run in Pockets
 
@@ -61,7 +41,7 @@ These need an AI provider configured in Mealie. Everything else works without on
 
 Add a provider in Mealie's AI provider settings. Hosted OpenAI-compatible services and local servers such as Ollama or LM Studio both work.
 
-If your provider needs an API key, also set `AI_API_KEY` in Pockets **Runtime variables**. The proxy contacts the provider directly for clarifying questions, step generation, and meal type suggestions, and it cannot read the key saved in Mealie. Leave it blank for local servers that need no key.
+If your provider needs an API key, also set `AI_API_KEY` in Pockets **Runtime variables**, because Pockets Edition cannot read the key saved in Mealie.
 
 AI features send recipe text to the provider you choose.
 
@@ -85,17 +65,9 @@ All variables are optional.
 | `SMTP_USER` | `plain` | *(empty)* | SMTP username |
 | `SMTP_PASSWORD` | `secret` | *(empty)* | SMTP password |
 
-## What's included
+## Storage
 
-- **`mealie` (`hkotel/mealie:v3.33.0`):** the official image using SQLite, with a 1 GB memory limit. It starts with the narrow Linux capabilities its entrypoint needs, then drops to a non-root user.
-- **`ui-proxy` (`pocket/proxy/`):** a dependency-free, non-root Node.js proxy with a 128 MB memory limit that adds everything listed above.
-- **Storage:** recipes, images, and the database live in the `mealie-data` volume. The AI Feed and meal type state live in `proxy-data`. Pockets backs up both automatically.
-
-Runs on ARM64 and AMD64.
-
-## Pocket and Mealie versions
-
-This Pocket has its own version number so its fixes can ship independently of Mealie. Pocket v1.0.0 runs Mealie v3.33.0.
+Recipes, images, and settings are stored in volumes that Pockets backs up automatically.
 
 ## Local verification
 

@@ -12,12 +12,10 @@
 
 A [Pockets](https://github.com/runpockets/pockets) version of [Mealie](https://github.com/mealie-recipes/mealie), the self-hosted recipe manager, meal planner, and shopping list created by [Hayden (hay-kot)](https://github.com/hay-kot) and the Mealie contributors.
 
-This Pocket runs the official, unmodified Mealie v3.33.0 container image. A small companion proxy sits in front of it and adds a refreshed design, better ingredient imports, and optional AI recipe tools. Mealie's own source code is not copied or forked here.
-
-![Recipes page on desktop in Mealie Pockets Edition](docs/recipes-desktop.jpg)
+This Pocket runs the official, unmodified Mealie v3.33.0 container image. A small proxy in front of it adds the Pockets Edition design, meal types for the planner, and optional AI tools. Mealie's own source code is not copied or forked here.
 
 <p align="center">
-  <img src="docs/recipes-mobile.jpg" alt="Recipes page on a phone in Mealie Pockets Edition" width="320">
+  <img src="docs/recipes-desktop.jpg" alt="Recipes page on desktop in Mealie Pockets Edition" width="74%"> <img src="docs/recipes-mobile.jpg" alt="Recipes page on a phone in Mealie Pockets Edition" width="24.2%">
 </p>
 
 ## What comes from Mealie
@@ -28,30 +26,25 @@ Recipe import from a URL, the recipe editor, meal planner, shopping lists, cookb
 
 ### Design
 
-- **New themes:** a dark editorial theme with Mealie orange accents and a crisp light theme, with restyled buttons, filters, recipe cards, and sidebar.
-- **Reworked recipe page:** on desktop, the title sits beside the whole, uncropped photo. Phones get a full-width photo and compact details.
+- **Themes:** a dark editorial theme with Mealie orange accents and a crisp light theme, with restyled buttons, filters, recipe cards, and sidebar.
+- **Recipe page:** on desktop, the title sits beside the whole, uncropped photo. Phones get a full-width photo and compact details.
 
-### Ingredient imports
+### Meal types
 
-- **Combined lines are split:** `cooked rice grated cheddar and soured cream, to serve` becomes separate ingredients.
-- **Fewer false substitutions:** ingredients joined by "and" are no longer recorded as substitutes for each other.
-
-### Random meals that fit
-
-Mealie picks random meals from every recipe unless you add rules. **Meal types** in the meal planner sorts your recipes and adds those rules for you, so a random dinner is a dinner.
+Mealie picks random meals from all of your recipes unless you add rules. The **Meal types** button in the meal planner sorts recipes into breakfast, lunch, dinner and so on, and adds the rules for you.
 
 - AI can suggest meals for unsorted recipes. You review the suggestions before anything is saved, or pick meals yourself without AI.
 - Meal types are ordinary Mealie categories, and existing ones such as `Supper` or `Smoothie` are recognized (English names only).
 - Rules you wrote or edited are never changed.
 
-### Optional AI tools
+### AI tools (optional)
 
 These need an AI provider configured in Mealie. Everything else works without one.
 
 - **Enrich a recipe:** link ingredients to steps, add step timers, parse ingredients, and suggest tags and categories. You preview the changes and choose which to apply.
 - **Write missing steps:** for recipes with no instructions, AI asks a few clarifying questions and drafts the steps for you to review.
 - **AI Feed:** a log of AI activity, with one-click revert for changes you applied.
-- **Tuned prompts:** Pockets Edition defaults are added to Mealie's AI prompt settings when those prompts have not been customized.
+- **Prompts:** Pockets Edition defaults are added to Mealie's AI prompt settings when those prompts have not been customized.
 
 ## Run in Pockets
 

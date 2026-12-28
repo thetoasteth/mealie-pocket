@@ -1,0 +1,13 @@
+FROM docker.io/library/node:24-alpine
+
+WORKDIR /app
+
+RUN mkdir -p /data && chown node:node /data
+
+COPY server.js ingredients.js enrich.js ai-feed.js ai-client.js ai-steps.js meal-types.js prompts.js pocket-ui.js custom.css pockets-edition-dark.svg pockets-edition-light.svg ./
+
+USER node
+
+EXPOSE 8080
+
+CMD ["node", "server.js"]

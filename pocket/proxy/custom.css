@@ -1,0 +1,2565 @@
+/* ==========================================================================
+   Mealie Pocket — Editorial Minimal (Dark) & Crisp Kitchen (Light)
+   ========================================================================== */
+
+/* 1. Show recipe images whole on the recipe page (cards crop, see section 4) */
+img[src*="/api/media/recipes/"],
+img[srcset*="/api/media/recipes/"],
+.v-img__img[src*="/api/media/recipes/"],
+.v-img__img[srcset*="/api/media/recipes/"] {
+  object-fit: contain !important;
+  object-position: center !important;
+}
+
+.v-image__image[style*="/api/media/recipes/"] {
+  background-size: contain !important;
+  background-position: center !important;
+}
+
+/* ==========================================================================
+   2. Editorial Minimal — Dark Mode (.v-theme--dark)
+   ========================================================================== */
+.v-theme--dark {
+  --v-theme-background: 17, 17, 19 !important;
+  --v-theme-background-lighten-1: 28, 28, 33 !important;
+  --v-theme-surface: 24, 24, 28 !important;
+  --v-theme-surface-bright: 36, 36, 43 !important;
+  --v-theme-surface-light: 32, 32, 38 !important;
+  --v-theme-surface-variant: 30, 30, 36 !important;
+  --v-theme-on-background: 244, 244, 245 !important;
+  --v-theme-on-surface: 244, 244, 245 !important;
+  --v-theme-primary: 229, 131, 37 !important;
+  --v-theme-on-primary: 28, 16, 4 !important;
+  --v-theme-secondary: 28, 28, 33 !important;
+  --v-theme-on-secondary: 228, 228, 236 !important;
+  --v-theme-secondary-darken-1: 32, 32, 39 !important;
+  --v-theme-on-secondary-darken-1: 228, 228, 236 !important;
+  --v-theme-secondary-lighten-1: 42, 42, 50 !important;
+  --v-theme-on-secondary-lighten-1: 228, 228, 236 !important;
+  --v-theme-accent: 229, 131, 37 !important;
+  --v-theme-on-accent: 28, 16, 4 !important;
+}
+
+/* Dark top bar: minimal zinc with subtle bottom hairline */
+.v-theme--dark .v-app-bar.bg-primary {
+  background: #111113 !important;
+  color: #f4f4f5 !important;
+  border-bottom: 1px solid #24242b !important;
+  box-shadow: none !important;
+}
+
+.v-theme--dark .v-app-bar.bg-primary .v-btn,
+.v-theme--dark .v-app-bar.bg-primary .v-icon,
+.v-theme--dark .v-app-bar.bg-primary .v-toolbar-title,
+.v-theme--dark .v-app-bar.bg-primary a {
+  color: #f4f4f5 !important;
+}
+
+.v-theme--dark .v-app-bar.bg-primary .v-toolbar-title svg,
+.v-theme--dark .v-app-bar.bg-primary a svg,
+.v-theme--dark .v-app-bar.bg-primary a .v-icon {
+  color: #e58325 !important;
+}
+
+.v-theme--dark .v-app-bar .v-field {
+  background-color: #1b1b20 !important;
+  color: #f4f4f5 !important;
+  border: 1px solid #2a2a33 !important;
+  border-radius: 999px !important;
+}
+
+/* Dark sidebar */
+.v-theme--dark .v-navigation-drawer {
+  background-color: #141417 !important;
+  border-right: 1px solid #24242b !important;
+}
+
+.v-theme--dark .v-navigation-drawer .v-btn.bg-background-lighten-1 {
+  background-color: #e58325 !important;
+  color: #1c1004 !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28) !important;
+}
+
+.v-theme--dark .v-navigation-drawer .v-btn.bg-background-lighten-1 .v-icon {
+  color: #1c1004 !important;
+}
+
+.v-theme--dark .v-navigation-drawer .v-btn.bg-background-lighten-1:hover {
+  background-color: #f29a44 !important;
+  transform: translateY(-1px);
+}
+
+.v-theme--dark .v-navigation-drawer .v-list-item--active {
+  background-color: rgba(229, 131, 37, 0.14) !important;
+  color: #f5a65b !important;
+}
+
+/* Dark framed recipe hero photo & card thumbnails */
+.v-theme--dark .v-img.d-print-none:has(img[src*="/api/media/recipes/"], img[srcset*="/api/media/recipes/"]) .v-img__img:not(.v-img__img--preload) {
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.5),
+    0 2px 10px rgba(0, 0, 0, 0.3) !important;
+}
+
+.v-theme--dark .v-card:not(.v-card--flat):not(.v-card--variant-flat) .v-img:has(img[src*="/api/media/recipes/"]) {
+  background-color: #141417;
+}
+
+/* Dark frosted glass floating action bar */
+.v-theme--dark .custom-btn-group {
+  background-color: rgba(17, 17, 19, 0.82) !important;
+  border: 1px solid #2c2c35 !important;
+  border-radius: 999px !important;
+  padding: 4px !important;
+  gap: 2px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.48) !important;
+}
+
+.v-theme--dark .custom-btn-group .v-btn,
+.v-theme--dark .custom-btn-group .v-btn .v-icon {
+  color: #f4f4f5 !important;
+}
+
+.v-theme--dark .custom-btn-group .v-btn:hover {
+  background-color: #e58325 !important;
+  transform: translateY(-1px);
+}
+
+.v-theme--dark .custom-btn-group .v-btn:hover,
+.v-theme--dark .custom-btn-group .v-btn:hover .v-icon {
+  color: #1c1004 !important;
+}
+
+.v-theme--dark .v-btn--icon.bg-info:not(.custom-btn-group .v-btn),
+.v-theme--dark .v-btn--icon.bg-blue:not(.custom-btn-group .v-btn) {
+  background-color: rgba(24, 24, 28, 0.86) !important;
+  color: #f4f4f5 !important;
+  border: 1px solid #2c2c35 !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4) !important;
+}
+
+.v-theme--dark .v-btn--icon.bg-info:not(.custom-btn-group .v-btn):hover,
+.v-theme--dark .v-btn--icon.bg-blue:not(.custom-btn-group .v-btn):hover {
+  background-color: #e58325 !important;
+  border-color: #e58325 !important;
+  color: #1c1004 !important;
+}
+
+/* Dark rating stars, checked checkboxes & neutral pills (including v-card pills) */
+.v-theme--dark .v-rating .v-btn,
+.v-theme--dark .v-rating .v-icon,
+.v-theme--dark .v-checkbox .v-selection-control--dirty,
+.v-theme--dark .v-checkbox .v-selection-control--dirty .v-icon {
+  color: #e58325 !important;
+}
+
+.v-theme--dark .v-chip.bg-secondary,
+.v-theme--dark .v-chip.bg-secondary-darken-1,
+.v-theme--dark .v-btn.bg-secondary,
+.v-theme--dark .v-btn.bg-secondary-darken-1,
+.v-theme--dark .v-card.bg-secondary,
+.v-theme--dark .v-card.bg-secondary-darken-1 {
+  background-color: #1c1c21 !important;
+  color: #e4e4ec !important;
+  border: 1px solid #2c2c35 !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+
+.v-theme--dark .v-chip.bg-secondary .v-icon,
+.v-theme--dark .v-chip.bg-secondary-darken-1 .v-icon,
+.v-theme--dark .v-btn.bg-secondary .v-icon,
+.v-theme--dark .v-btn.bg-secondary-darken-1 .v-icon,
+.v-theme--dark .v-card.bg-secondary .v-icon,
+.v-theme--dark .v-card.bg-secondary-darken-1 .v-icon {
+  color: #e4e4ec !important;
+}
+
+.v-theme--dark .v-chip.bg-secondary:hover,
+.v-theme--dark .v-chip.bg-secondary-darken-1:hover,
+.v-theme--dark .v-btn.bg-secondary:hover,
+.v-theme--dark .v-btn.bg-secondary-darken-1:hover,
+.v-theme--dark .v-card.bg-secondary:hover,
+.v-theme--dark .v-card.bg-secondary-darken-1:hover {
+  background-color: #24242b !important;
+  border-color: rgba(229, 131, 37, 0.5) !important;
+}
+
+/* Mealie colours card icons with "secondary", which is a surface shade in this theme */
+.v-theme--dark .text-secondary {
+  color: #a1a1aa !important;
+}
+
+.v-theme--dark .rating-display .star {
+  color: #e58325 !important;
+}
+
+/* Dark tooltips */
+.v-theme--dark.v-tooltip > .v-overlay__content,
+.v-theme--dark .v-tooltip > .v-overlay__content {
+  background-color: #26262f !important;
+  color: #f4f4f5 !important;
+  border: 1px solid #383846 !important;
+}
+
+/* Dark content cards only (keep flat layout wrappers transparent & borderless) */
+.v-theme--dark .v-main .v-card:not(.v-card--flat):not(.v-card--variant-flat):not(.bg-transparent):not(.bg-primary):not(.bg-secondary):not(.bg-secondary-darken-1):not(.bg-secondary-lighten-1):not(.bg-info):not(.bg-accent):not(.bg-error):not(.bg-success):not(.bg-warning) {
+  background-color: #18181c !important;
+  border: 1px solid #27272e !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.24) !important;
+  transition: border-color 140ms ease, background-color 140ms ease !important;
+}
+
+.v-theme--dark .v-main .v-card:not(.v-card--flat):not(.v-card--variant-flat):not(.bg-transparent):not(.bg-secondary):not(.bg-secondary-darken-1):hover {
+  border-color: #363640 !important;
+}
+
+.v-theme--dark .v-main .v-card:has(> .recipe-step-title) > .recipe-step-title {
+  color: #f5a65b !important;
+}
+
+.v-theme--dark .v-main .ingredient-item:hover,
+.v-theme--dark .v-main .v-checkbox:hover {
+  background-color: rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+}
+
+.v-theme--dark .v-divider {
+  border-color: #24242b !important;
+  opacity: 1 !important;
+}
+
+/* ==========================================================================
+   3. Crisp Kitchen — Light Mode (.v-theme--light)
+   ========================================================================== */
+.v-theme--light {
+  --v-theme-background: 248, 245, 240 !important;
+  --v-theme-background-darken-1: 234, 226, 214 !important;
+  --v-theme-surface: 255, 255, 255 !important;
+  --v-theme-surface-bright: 255, 255, 255 !important;
+  --v-theme-surface-light: 242, 237, 229 !important;
+  --v-theme-surface-variant: 242, 237, 229 !important;
+  --v-theme-on-background: 34, 29, 24 !important;
+  --v-theme-on-surface: 34, 29, 24 !important;
+  --v-theme-primary: 179, 73, 26 !important;
+  --v-theme-on-primary: 255, 255, 255 !important;
+  --v-theme-secondary: 242, 237, 229 !important;
+  --v-theme-on-secondary: 58, 47, 37 !important;
+  --v-theme-secondary-darken-1: 236, 229, 219 !important;
+  --v-theme-on-secondary-darken-1: 58, 47, 37 !important;
+  --v-theme-secondary-lighten-1: 248, 245, 240 !important;
+  --v-theme-on-secondary-lighten-1: 58, 47, 37 !important;
+  --v-theme-accent: 179, 73, 26 !important;
+  --v-theme-on-accent: 255, 255, 255 !important;
+}
+
+/* Light top bar: clean white with warm stone border & terracotta icon */
+.v-theme--light .v-app-bar.bg-primary {
+  background: #ffffff !important;
+  color: #221d18 !important;
+  border-bottom: 1px solid #e5ddd1 !important;
+  box-shadow: 0 1px 6px rgba(45, 32, 18, 0.04) !important;
+}
+
+.v-theme--light .v-app-bar.bg-primary .v-btn,
+.v-theme--light .v-app-bar.bg-primary .v-icon,
+.v-theme--light .v-app-bar.bg-primary .v-toolbar-title,
+.v-theme--light .v-app-bar.bg-primary a {
+  color: #221d18 !important;
+}
+
+.v-theme--light .v-app-bar.bg-primary .v-toolbar-title svg,
+.v-theme--light .v-app-bar.bg-primary a svg,
+.v-theme--light .v-app-bar.bg-primary a .v-icon {
+  color: #b3491a !important;
+}
+
+.v-theme--light .v-app-bar .v-field {
+  background-color: #f2ede5 !important;
+  color: #221d18 !important;
+  border: 1px solid #e5ddd1 !important;
+  border-radius: 999px !important;
+}
+
+/* Light sidebar */
+.v-theme--light .v-navigation-drawer {
+  background-color: #f2ede5 !important;
+  border-right: 1px solid #e5ddd1 !important;
+}
+
+.v-theme--light .v-navigation-drawer .v-btn.bg-background-darken-1 {
+  background-color: #b3491a !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 10px rgba(179, 73, 26, 0.24) !important;
+}
+
+.v-theme--light .v-navigation-drawer .v-btn.bg-background-darken-1 .v-icon {
+  color: #ffffff !important;
+}
+
+.v-theme--light .v-navigation-drawer .v-btn.bg-background-darken-1:hover {
+  background-color: #963a12 !important;
+  transform: translateY(-1px);
+}
+
+.v-theme--light .v-navigation-drawer .v-list-item--active {
+  background-color: rgba(179, 73, 26, 0.11) !important;
+  color: #963a12 !important;
+}
+
+/* Light framed recipe hero photo & card thumbnails */
+.v-theme--light .v-img.d-print-none:has(img[src*="/api/media/recipes/"], img[srcset*="/api/media/recipes/"]) .v-img__img:not(.v-img__img--preload) {
+  border: 1px solid rgba(45, 32, 18, 0.12) !important;
+  box-shadow:
+    0 12px 32px rgba(45, 32, 18, 0.14),
+    0 2px 8px rgba(45, 32, 18, 0.06) !important;
+}
+
+.v-theme--light .v-card:not(.v-card--flat):not(.v-card--variant-flat) .v-img:has(img[src*="/api/media/recipes/"]) {
+  background-color: #f5f1ea;
+}
+
+/* Light frosted glass floating action bar */
+.v-theme--light .custom-btn-group {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  border: 1px solid #dfd5c7 !important;
+  border-radius: 999px !important;
+  padding: 4px !important;
+  gap: 2px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 6px 20px rgba(45, 32, 18, 0.14) !important;
+}
+
+.v-theme--light .custom-btn-group .v-btn,
+.v-theme--light .custom-btn-group .v-btn .v-icon {
+  color: #221d18 !important;
+}
+
+.v-theme--light .custom-btn-group .v-btn:hover {
+  background-color: #b3491a !important;
+  transform: translateY(-1px);
+}
+
+.v-theme--light .custom-btn-group .v-btn:hover,
+.v-theme--light .custom-btn-group .v-btn:hover .v-icon {
+  color: #ffffff !important;
+}
+
+.v-theme--light .v-btn--icon.bg-info:not(.custom-btn-group .v-btn),
+.v-theme--light .v-btn--icon.bg-blue:not(.custom-btn-group .v-btn) {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  color: #221d18 !important;
+  border: 1px solid #dfd5c7 !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 14px rgba(45, 32, 18, 0.12) !important;
+}
+
+.v-theme--light .v-btn--icon.bg-info:not(.custom-btn-group .v-btn):hover,
+.v-theme--light .v-btn--icon.bg-blue:not(.custom-btn-group .v-btn):hover {
+  background-color: #b3491a !important;
+  border-color: #b3491a !important;
+  color: #ffffff !important;
+}
+
+/* Light rating stars, checked checkboxes & warm linen pills (including v-card pills) */
+.v-theme--light .v-rating .v-btn,
+.v-theme--light .v-rating .v-icon,
+.v-theme--light .v-checkbox .v-selection-control--dirty,
+.v-theme--light .v-checkbox .v-selection-control--dirty .v-icon {
+  color: #b3491a !important;
+}
+
+.v-theme--light .v-chip.bg-secondary,
+.v-theme--light .v-chip.bg-secondary-darken-1,
+.v-theme--light .v-btn.bg-secondary,
+.v-theme--light .v-btn.bg-secondary-darken-1,
+.v-theme--light .v-card.bg-secondary,
+.v-theme--light .v-card.bg-secondary-darken-1 {
+  background-color: #f2ede5 !important;
+  color: #3a2f25 !important;
+  border: 1px solid #d9cebe !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+
+.v-theme--light .v-chip.bg-secondary *,
+.v-theme--light .v-chip.bg-secondary-darken-1 *,
+.v-theme--light .v-btn.bg-secondary *,
+.v-theme--light .v-btn.bg-secondary-darken-1 *,
+.v-theme--light .v-card.bg-secondary *,
+.v-theme--light .v-card.bg-secondary-darken-1 * {
+  color: #3a2f25 !important;
+}
+
+.v-theme--light .v-chip.bg-secondary:hover,
+.v-theme--light .v-chip.bg-secondary-darken-1:hover,
+.v-theme--light .v-btn.bg-secondary:hover,
+.v-theme--light .v-btn.bg-secondary-darken-1:hover,
+.v-theme--light .v-card.bg-secondary:hover,
+.v-theme--light .v-card.bg-secondary-darken-1:hover {
+  background-color: #eae2d6 !important;
+  border-color: rgba(179, 73, 26, 0.5) !important;
+}
+
+/* Mealie colours card icons with "secondary", which is a surface shade in this theme */
+.v-theme--light .text-secondary {
+  color: #6c5e51 !important;
+}
+
+.v-theme--light .rating-display .star {
+  color: #b3491a !important;
+}
+
+/* Light tooltips: crisp deep espresso surface with warm white text */
+.v-theme--light.v-tooltip > .v-overlay__content,
+.v-theme--light .v-tooltip > .v-overlay__content {
+  background-color: #2b241d !important;
+  color: #faf7f2 !important;
+}
+
+/* Light content cards only (keep flat layout wrappers transparent & borderless) */
+.v-theme--light .v-main .v-card:not(.v-card--flat):not(.v-card--variant-flat):not(.bg-transparent):not(.bg-primary):not(.bg-secondary):not(.bg-secondary-darken-1):not(.bg-secondary-lighten-1):not(.bg-info):not(.bg-accent):not(.bg-error):not(.bg-success):not(.bg-warning) {
+  background-color: #ffffff !important;
+  border: 1px solid #e5ddd1 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 2px 12px rgba(45, 32, 18, 0.05) !important;
+  transition: border-color 140ms ease, background-color 140ms ease !important;
+}
+
+.v-theme--light .v-main .v-card:not(.v-card--flat):not(.v-card--variant-flat):not(.bg-transparent):not(.bg-secondary):not(.bg-secondary-darken-1):hover {
+  border-color: #d5c7b5 !important;
+}
+
+.v-theme--light .v-main .v-card:has(> .recipe-step-title) > .recipe-step-title {
+  color: #b3491a !important;
+}
+
+.v-theme--light .v-main .ingredient-item:hover,
+.v-theme--light .v-main .v-checkbox:hover {
+  background-color: rgba(45, 32, 18, 0.035);
+  border-radius: 8px;
+}
+
+.v-theme--light .v-divider {
+  border-color: #e5ddd1 !important;
+  opacity: 1 !important;
+}
+
+/* ==========================================================================
+   4. Shared Layout, Editorial Typography & Cooking Readability
+   ========================================================================== */
+
+/* Keep Mealie's flat layout wrapper cards seamless against the page canvas */
+.v-main .v-card.v-card--flat:not(.bg-primary):not(.bg-secondary):not(.bg-secondary-darken-1):not(.bg-error):not(.bg-success):not(.bg-warning),
+.v-main .v-card.v-card--variant-flat:not(.bg-primary):not(.bg-secondary):not(.bg-secondary-darken-1):not(.bg-error):not(.bg-success):not(.bg-warning) {
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Top bar title typography */
+.v-app-bar .v-toolbar-title__placeholder {
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+}
+
+/* Official "Pockets Edition" SVG badge centered at the very bottom of the sidebar */
+.pocket-sidebar-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 12px 14px;
+  border-top: 1px solid transparent;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background-color 140ms ease, opacity 140ms ease;
+}
+
+.pocket-sidebar-brand:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+.v-navigation-drawer .v-list > .pocket-sidebar-brand {
+  margin: 6px -8px -8px -8px;
+}
+
+.pocket-sidebar-brand__badge {
+  display: block;
+  width: 134px;
+  height: 24px;
+  flex-shrink: 0;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+.v-theme--dark .pocket-sidebar-brand {
+  border-top-color: #24242b;
+}
+
+.v-theme--dark .pocket-sidebar-brand:hover {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.v-theme--dark .pocket-sidebar-brand__badge {
+  background-image: url("/__pocket/pockets-edition-dark.svg");
+}
+
+.v-theme--light .pocket-sidebar-brand {
+  border-top-color: #e5ddd1;
+}
+
+.v-theme--light .pocket-sidebar-brand:hover {
+  background-color: rgba(45, 32, 18, 0.045);
+}
+
+.v-theme--light .pocket-sidebar-brand__badge {
+  background-image: url("/__pocket/pockets-edition-light.svg");
+}
+
+/* Keep collapsed rail sidebar clean by showing only the square Pockets mark */
+.v-navigation-drawer--rail:not(.v-navigation-drawer--is-hovering) .pocket-sidebar-brand {
+  justify-content: center;
+  margin: 0;
+  padding: 12px 0;
+}
+
+.v-navigation-drawer--rail:not(.v-navigation-drawer--is-hovering) .pocket-sidebar-brand__badge {
+  width: 23px;
+  background-position: left center;
+  background-size: auto 24px;
+}
+
+/* Align sidebar Create button cleanly with left-aligned nav items */
+.v-navigation-drawer .v-list--nav {
+  --v-list-prepend-gap: 14px;
+}
+
+.v-navigation-drawer .v-btn.bg-background-darken-1,
+.v-navigation-drawer .v-btn.bg-background-lighten-1 {
+  --v-btn-height: 40px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  width: calc(100% - 28px) !important;
+  margin: 12px 14px 6px 14px !important;
+  height: 40px !important;
+  padding: 0 10px !important;
+  border-radius: 10px !important;
+  font-size: 0.9rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em !important;
+  text-indent: 0 !important;
+  text-transform: none !important;
+  transition: background-color 140ms ease, transform 140ms ease !important;
+}
+
+.v-navigation-drawer .v-btn.bg-background-darken-1 .v-btn__content,
+.v-navigation-drawer .v-btn.bg-background-lighten-1 .v-btn__content {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 14px !important;
+  line-height: 1 !important;
+}
+
+.v-navigation-drawer .v-btn.bg-background-darken-1 .v-btn__content > .v-icon--start,
+.v-navigation-drawer .v-btn.bg-background-lighten-1 .v-btn__content > .v-icon--start {
+  margin: 0 !important;
+  font-size: 20px !important;
+  width: 24px !important;
+  height: 24px !important;
+  line-height: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.v-navigation-drawer .v-list-item {
+  border-radius: 8px !important;
+  margin-inline: 6px !important;
+}
+
+/* Fit recipe hero photo tightly to its natural aspect ratio without side letterbox space */
+.v-img.d-print-none:has(img[src*="/api/media/recipes/"], img[srcset*="/api/media/recipes/"]) {
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+}
+
+.v-img.d-print-none:has(img[src*="/api/media/recipes/"], img[srcset*="/api/media/recipes/"]) .v-img__img:not(.v-img__img--preload) {
+  position: absolute !important;
+  inset: 10px 16px 32px 16px !important;
+  margin: auto !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: calc(100% - 32px) !important;
+  max-height: calc(100% - 42px) !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  border-radius: 16px !important;
+  object-fit: contain !important;
+}
+
+.v-img.d-print-none:has(img[src*="/api/media/recipes/"], img[srcset*="/api/media/recipes/"]) .v-img__img--preload {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Centered, tightly paired recipe hero header (title/meta + photo) */
+.v-main .pocket-hero-row .v-img.d-print-none:has(img[src*="/api/media/recipes/"], img[srcset*="/api/media/recipes/"]) {
+  height: auto !important;
+  display: block !important;
+}
+
+.v-main .pocket-hero-row [data-pocket-hero-media] .v-img.d-print-none:has(img[src*="/api/media/recipes/"], img[srcset*="/api/media/recipes/"]) {
+  width: 100% !important;
+  flex: none !important;
+}
+
+.v-main .pocket-hero-row .v-img.d-print-none:has(img[src*="/api/media/recipes/"], img[srcset*="/api/media/recipes/"]) > .v-responsive__sizer {
+  display: none !important;
+}
+
+.v-main .pocket-hero-row .v-img.d-print-none:has(img[src*="/api/media/recipes/"], img[srcset*="/api/media/recipes/"]) > .v-responsive__content {
+  position: absolute !important;
+  inset: 0 !important;
+  margin-inline-start: 0 !important;
+  flex: none !important;
+  z-index: 1 !important;
+}
+
+.v-main .pocket-hero-row .v-img.d-print-none:has(img[src*="/api/media/recipes/"], img[srcset*="/api/media/recipes/"]) .v-img__img:not(.v-img__img--preload) {
+  position: relative !important;
+  inset: auto !important;
+  display: block !important;
+  margin: 0 auto !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 380px !important;
+  z-index: 0 !important;
+}
+
+@media (min-width: 960px) {
+  .v-main .pocket-hero-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    column-gap: clamp(28px, 3.5vw, 48px) !important;
+  }
+
+  .v-main .pocket-hero-row.pocket-hero-row--pair {
+    flex-wrap: nowrap !important;
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+  }
+
+  /* Options row sits level with the floating toolbar instead of below it */
+  .fixed-bar {
+    margin-bottom: -24px !important;
+  }
+
+  .v-main .pocket-hero-row:not(.pocket-hero-row--pair) > .pocket-hero-meta,
+  .v-main .pocket-hero-row:not(.pocket-hero-row--pair) > [data-pocket-hero-media] {
+    padding-top: 12px !important;
+    padding-bottom: 28px !important;
+  }
+
+  .v-main .pocket-hero-row > .pocket-hero-meta {
+    flex: 0 1 580px !important;
+    width: auto !important;
+    max-width: 580px !important;
+    min-width: 260px !important;
+  }
+
+  .v-main .pocket-hero-row > [data-pocket-hero-media] {
+    flex: 0 0 auto !important;
+    width: var(--pocket-hero-img-w, auto) !important;
+    max-width: min(50%, 500px) !important;
+    min-width: 0 !important;
+  }
+}
+
+@media (max-width: 959px) {
+  .v-img.d-print-none:has(img[src*="/api/media/recipes/"], img[srcset*="/api/media/recipes/"]) .v-img__img:not(.v-img__img--preload) {
+    inset: 8px 8px 16px 8px !important;
+    max-width: calc(100% - 16px) !important;
+    max-height: calc(100% - 24px) !important;
+  }
+
+  .v-main .pocket-hero-row .v-img.d-print-none:has(img[src*="/api/media/recipes/"], img[srcset*="/api/media/recipes/"]) .v-img__img:not(.v-img__img--preload) {
+    inset: auto !important;
+    max-width: 100% !important;
+    max-height: 320px !important;
+  }
+
+  .v-main .pocket-hero-row > [data-pocket-hero-media] {
+    padding-bottom: 20px !important;
+  }
+}
+
+/* Center recipe description text in the recipe detail hero and on recipe grid card hover overlays */
+.v-main .pocket-hero-meta,
+.v-main .pocket-hero-meta .v-card-text,
+.v-main .pocket-hero-meta .text-left,
+.v-main .pocket-hero-meta p {
+  text-align: center !important;
+}
+
+.v-main .pocket-hero-meta .v-card-text,
+.v-main .pocket-hero-meta .text-left {
+  justify-content: center !important;
+}
+
+.v-card:not(.v-card--flat):not(.v-card--variant-flat) .v-img:has(img[src*="/api/media/recipes/"], img[srcset*="/api/media/recipes/"]) .v-overlay:not(:has(input, button, .v-btn, .v-checkbox)),
+.v-card:not(.v-card--flat):not(.v-card--variant-flat) .v-img:has(img[src*="/api/media/recipes/"], img[srcset*="/api/media/recipes/"]) :is(.v-card--reveal, .v-card-text, .v-overlay__content, p),
+.v-card:not(.v-card--flat):not(.v-card--variant-flat) .v-img:has(img[src*="/api/media/recipes/"], img[srcset*="/api/media/recipes/"]) .v-overlay__content :not(button, .v-btn, input),
+.v-card:not(.v-card--flat):not(.v-card--variant-flat) .v-img:has(img[src*="/api/media/recipes/"], img[srcset*="/api/media/recipes/"]) .v-responsive__content > div:not(:has(input, button, .v-btn, .v-checkbox)),
+.v-card:not(.v-card--flat):not(.v-card--variant-flat) .v-img:has(img[src*="/api/media/recipes/"], img[srcset*="/api/media/recipes/"]) .v-responsive__content > div:not(:has(input, button, .v-btn, .v-checkbox)) > div {
+  justify-content: center !important;
+  text-align: center !important;
+}
+
+/* Fill recipe card photos edge to edge so the grid stays even */
+.v-card--link .v-img .v-img__img[src*="/api/media/recipes/"],
+.v-card--link .v-img .v-img__img[srcset*="/api/media/recipes/"] {
+  object-fit: cover !important;
+}
+
+/* Recipe cards: titles may use the free second line */
+.v-card--link > .v-card-title {
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  flex: none;
+  margin-bottom: 8px;
+  padding-bottom: 0 !important;
+  line-height: 1.3 !important;
+  white-space: normal !important;
+  overflow: hidden;
+}
+
+/* Recipe cards: match the tallest card in the row */
+.v-row > .v-col > div:only-child:has(> .v-card--link > .recipe-card-footer),
+.v-row > .v-col > div:only-child > .v-card--link:has(> .recipe-card-footer) {
+  height: 100%;
+}
+
+.v-row > .v-col > div:only-child > .v-card--link:has(> .recipe-card-footer) {
+  display: flex;
+  flex-direction: column;
+}
+
+.v-card--link > :is(.v-img, .icon-slot) {
+  flex: none;
+}
+
+.v-card--link > .recipe-card-footer {
+  margin-top: auto;
+}
+
+/* Recipe cards: only show stars once a recipe has a rating */
+.v-card--link .v-card-actions .rating-display:not(:has(.star-full)) {
+  display: none !important;
+}
+
+/* Recipe cards: quiet placeholder when there is no photo */
+.v-card--link > .icon-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  background-color: rgba(var(--v-theme-on-surface), 0.04);
+}
+
+.v-card--link > .icon-slot > .v-icon {
+  position: static !important;
+  transform: none !important;
+  width: 64px !important;
+  height: 64px !important;
+  font-size: 64px !important;
+  color: rgba(var(--v-theme-on-surface), 0.28) !important;
+}
+
+/* Compact recipe cards (phones): same titles and placeholder, growing if a title wraps */
+div:has(> .v-card--link > .v-list-item .v-card-actions) {
+  height: auto !important;
+  min-height: 150px;
+}
+
+.v-card--link > .v-list-item:has(.v-card-actions) {
+  min-height: 150px;
+}
+
+.v-card--link > .v-list-item:has(.v-card-actions) > .v-list-item__prepend {
+  align-self: stretch;
+  height: auto;
+}
+
+.v-card--link > .v-list-item:has(.v-card-actions) > .v-list-item__prepend > .v-img {
+  height: 100% !important;
+}
+
+.v-card--link > .v-list-item:has(.v-card-actions) .v-list-item-title {
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-height: 1.3 !important;
+  white-space: normal !important;
+}
+
+.v-card--link > .v-list-item .icon-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 125px;
+  height: 100%;
+  background-color: rgba(var(--v-theme-on-surface), 0.04);
+}
+
+.v-card--link > .v-list-item .icon-slot > .v-icon {
+  position: static !important;
+  transform: none !important;
+  width: 48px !important;
+  height: 48px !important;
+  font-size: 48px !important;
+  color: rgba(var(--v-theme-on-surface), 0.28) !important;
+}
+
+/* Prompt shown under Instructions when a recipe has no steps */
+.pocket-empty-steps {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 32px 20px;
+  border: 1px dashed var(--p-border-strong);
+  border-radius: 12px;
+  text-align: center;
+}
+
+.pocket-empty-steps p {
+  margin: 0;
+}
+
+.pocket-empty-steps-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.pocket-empty-steps .pocket-btn:focus-visible {
+  outline: 2px solid var(--p-accent);
+  outline-offset: 2px;
+}
+
+/* Meal types: planner button, review dialog and the suggestion on imported recipes */
+.pocket-meal-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pocket-meal-section {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 650;
+  color: var(--p-text);
+}
+
+.pocket-meal-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--p-border);
+}
+
+.pocket-meal-row-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.87rem;
+  color: var(--p-text);
+}
+
+.pocket-meal-note {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--p-text-muted);
+}
+
+.pocket-meal-note:empty {
+  display: none;
+}
+
+.pocket-meal-choices {
+  display: flex;
+  flex-direction: column;
+}
+
+.pocket-meal-choice {
+  padding: 12px 4px;
+  border: 0;
+  border-bottom: 1px solid var(--p-border);
+  background: none;
+  color: var(--p-text);
+  font: inherit;
+  font-size: 0.87rem;
+  text-align: start;
+  cursor: pointer;
+}
+
+.pocket-meal-choice:hover {
+  color: var(--p-accent-text);
+}
+
+.pocket-meal-suggestion {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  /* The floating recipe toolbar overlaps whatever sits above the divider */
+  margin: 16px 16px 36px;
+  padding: 16px;
+  border: 1px solid var(--p-border-strong);
+  border-radius: 12px;
+  background: var(--p-bg-elevated);
+}
+
+.pocket-meal-suggestion-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.96rem;
+  font-weight: 650;
+  color: var(--p-text);
+}
+
+.pocket-meal-suggestion-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.pocket-meal-types-btn:focus-visible,
+.pocket-meal-choice:focus-visible,
+.pocket-meal-suggestion button:focus-visible {
+  outline: 2px solid var(--p-accent);
+  outline-offset: 2px;
+}
+
+/* Recipe list tools are secondary to Create, so outline them */
+.search-row > .v-btn.bg-accent,
+.filter-row > .v-btn.bg-accent {
+  background-color: transparent !important;
+  color: rgb(var(--v-theme-on-surface)) !important;
+  border: 1px solid rgba(var(--v-theme-on-surface), 0.28) !important;
+  box-shadow: none !important;
+}
+
+.search-row > .v-btn.bg-accent:hover,
+.filter-row > .v-btn.bg-accent:hover {
+  border-color: rgb(var(--v-theme-primary)) !important;
+}
+
+/* Ingredients: bold the amount, not the whole line */
+.ingredient-item .text-bold,
+.ingredient-item .note {
+  font-weight: 400 !important;
+}
+
+.ingredient-item:has(> .d-inline:not(.text-bold)) {
+  font-weight: 700 !important;
+}
+
+/* The recipe list has its own search box, so drop the duplicate in the top bar */
+body:has(.v-main .search-container) .v-app-bar .v-responsive:has(.v-text-field) {
+  display: none !important;
+}
+
+/* Keep the recipe action toolbar on screen: sticky needs unclipped ancestors, and
+   its short wrapper must not be the box that bounds it */
+.fixed-bar,
+.fixed-bar .v-toolbar__content,
+.v-main .v-card.v-card--flat:has(> div > .fixed-bar) {
+  overflow: visible !important;
+}
+
+.v-main .v-card.v-card--flat > div:has(> .fixed-bar) {
+  display: contents !important;
+}
+
+/* Only the buttons should catch clicks, not the transparent strip beside them */
+.fixed-bar {
+  pointer-events: none;
+}
+
+.fixed-bar .v-toolbar__content > * {
+  pointer-events: auto;
+}
+
+.fixed-bar .v-toolbar__content > .v-spacer {
+  pointer-events: none;
+}
+
+/* Phone recipe page: full-width photo and compact details so ingredients start sooner */
+.pocket-jump-link,
+.pocket-author {
+  display: none;
+}
+
+/* Height of the screen while the browser's own bars are showing (read by pocket-ui.js) */
+.pocket-screen-probe {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 100vh;
+  height: 100svh;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media (max-width: 599px) {
+  .v-main .pocket-hero-row > .v-img.d-print-none[data-pocket-hero-media]:has(img[src*="/api/media/recipes/"], img[srcset*="/api/media/recipes/"]) {
+    height: 220px !important;
+    padding-bottom: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .v-main .pocket-hero-row > .v-img.d-print-none[data-pocket-hero-media]:has(img[src*="/api/media/recipes/"], img[srcset*="/api/media/recipes/"]) .v-img__img:not(.v-img__img--preload) {
+    width: 100% !important;
+    height: 100% !important;
+    max-height: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    object-fit: cover !important;
+  }
+
+  .fixed-bar {
+    margin-bottom: -12px !important;
+  }
+
+  .pocket-jump-link[data-pocket-needed] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    margin: 4px 0;
+    padding: 0 18px;
+    border: 1px solid rgb(var(--v-theme-primary));
+    border-radius: 999px;
+    background: transparent;
+    color: rgb(var(--v-theme-primary));
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .pocket-recipe-head > .v-divider.my-2 {
+    display: none;
+  }
+
+  .pocket-recipe-head > .my-3 {
+    margin-block: 4px 12px !important;
+  }
+
+  /* No photo: the author is a small line under the title */
+  .pocket-recipe-head [data-pocket-author-source] {
+    order: -1;
+    margin: 4px 0 0 !important;
+    font-size: 0.8125rem;
+    opacity: 0.8;
+  }
+
+  .pocket-recipe-head .v-card-title:has(~ [data-pocket-author-source]) {
+    order: -2;
+  }
+
+  .pocket-recipe-head [data-pocket-author-source] .v-avatar {
+    width: 20px !important;
+    height: 20px !important;
+    margin-inline-end: 6px !important;
+  }
+
+  /* With a photo: just the picture, in the photo's corner. Mealie's own line keeps its
+     box (visibility, not display) so its lazy-loaded picture still loads. */
+  .pocket-hero-row:has(> [data-pocket-hero-media]) > .pocket-hero-meta {
+    overflow: visible !important;
+  }
+
+  .pocket-hero-row:has(> [data-pocket-hero-media]) .pocket-recipe-head:has(.pocket-author) [data-pocket-author-source] {
+    position: absolute;
+    visibility: hidden;
+  }
+
+  .pocket-hero-row:has(> [data-pocket-hero-media]) .pocket-author {
+    position: absolute;
+    top: -52px;
+    right: 10px;
+    z-index: 2;
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    max-width: calc(100% - 20px);
+    height: 44px;
+    padding: 4px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: #fff;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .pocket-author-pic {
+    position: relative;
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    overflow: hidden;
+    border: 2px solid #111113;
+    border-radius: 50%;
+    background: #fff;
+    color: #111113;
+  }
+
+  .pocket-author-pic img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .pocket-author-name {
+    display: none;
+    padding: 0 8px 0 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .pocket-hero-row .pocket-author[aria-expanded="true"] {
+    background: rgba(17, 17, 19, 0.88);
+  }
+
+  .pocket-author[aria-expanded="true"] .pocket-author-name {
+    display: block;
+  }
+
+  /* Times and "Last made" share one line where they fit */
+  .pocket-recipe-head > .v-container.d-flex {
+    gap: 10px 18px;
+    padding: 12px 0 28px !important;
+  }
+
+  .pocket-recipe-head > .v-container.d-flex :is(.mx-6, .mx-6 > .v-row, .mx-6 > .v-row > .v-col, .time-card-container, .time-card-flex, .time-card-flex > .v-row) {
+    display: contents !important;
+  }
+
+  .pocket-recipe-head > .v-container.d-flex .mb-4 {
+    margin-bottom: 0 !important;
+  }
+
+  .pocket-recipe-head > .v-container.d-flex .time-card-item-stacked {
+    width: auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+
+  .pocket-recipe-head > .v-container.d-flex.flex-row.flex-wrap [data-pocket-fact].time-card-item-stacked {
+    display: flex !important;
+  }
+
+  .pocket-recipe-head > .v-container.d-flex .v-row,
+  .pocket-recipe-head > .v-container.d-flex p {
+    font-size: 0.875rem !important;
+    line-height: 1.4 !important;
+  }
+
+  .pocket-recipe-head > .v-container.d-flex .v-divider,
+  .pocket-recipe-head > .v-container.d-flex .v-icon:not(.v-btn .v-icon) {
+    display: none !important;
+  }
+
+  .pocket-recipe-head [data-pocket-fact] {
+    flex: none !important;
+  }
+
+  .pocket-recipe-head[data-pocket-facts="few"] > .v-container.d-flex {
+    column-gap: 0;
+  }
+
+  .pocket-recipe-head[data-pocket-facts="few"] [data-pocket-fact] {
+    padding-inline: 14px;
+  }
+
+  .pocket-recipe-head[data-pocket-facts="few"] [data-pocket-fact="rest"] {
+    border-inline-start: 1px solid rgba(var(--v-theme-on-surface), 0.16);
+  }
+
+  /* "Last made" reads like the other facts, but the whole thing is still a button */
+  .pocket-recipe-head > .v-container.d-flex .mb-4:has(.v-btn) {
+    order: 1;
+  }
+
+  .pocket-recipe-head > .v-container.d-flex .mb-4 .v-btn {
+    min-width: 0 !important;
+    height: 44px !important;
+    margin-block: -2.5px;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 6px !important;
+    font-size: 0.875rem !important;
+    letter-spacing: inherit;
+  }
+
+  .pocket-recipe-head > .v-container.d-flex .mb-4 .v-btn .v-btn__content {
+    display: block;
+    line-height: 1.4;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .pocket-recipe-head > .v-container.d-flex .mb-4 .v-btn .v-icon--start {
+    display: none;
+  }
+
+  .pocket-recipe-head > .v-container.d-flex .mb-4 .v-btn .v-icon--end {
+    width: 16px;
+    height: 16px;
+    margin: -2px 0 0 4px;
+    font-size: 16px;
+    vertical-align: middle;
+  }
+}
+
+.custom-btn-group .v-btn {
+  margin-left: 0 !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease,
+    transform 140ms ease !important;
+}
+
+.v-main h1,
+.v-main .v-card-title.text-h5.font-weight-regular {
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif !important;
+  font-size: clamp(1.6rem, 2.4vw, 1.95rem) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.015em !important;
+  text-wrap: balance;
+  line-height: 1.24 !important;
+  opacity: 1 !important;
+}
+
+.v-theme--light .v-main h1,
+.v-theme--light .v-main .v-card-title.text-h5.font-weight-regular {
+  font-weight: 700 !important;
+}
+
+/* Direct-child step card typography — uses full column width without shrinking outer page */
+.v-main .v-card:has(> .recipe-step-title) {
+  width: 100%;
+}
+
+.v-main .v-card:has(> .recipe-step-title) > .recipe-step-title {
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em !important;
+}
+
+.v-main .v-card:has(> .recipe-step-title) > .v-card-text {
+  font-size: 0.97rem !important;
+  line-height: 1.68 !important;
+}
+
+/* ==========================================================================
+   5. Pockets Edition — Manual AI Enrichment Modal & AI Feed Drawer
+   ========================================================================== */
+
+/* Theme custom properties for Pocket overlays */
+.pocket-theme-dark {
+  --p-bg: #18181c;
+  --p-bg-elevated: #202026;
+  --p-bg-subtle: #131317;
+  --p-border: #2a2a33;
+  --p-border-strong: #3a3a46;
+  --p-text: #f4f4f5;
+  --p-text-muted: #a1a1aa;
+  --p-accent: #e58325;
+  --p-accent-hover: #f29a44;
+  --p-accent-text: #e58325;
+  --p-accent-ink: #1c1004;
+  --p-accent-soft: rgba(229, 131, 37, 0.14);
+  --p-accent-border: rgba(229, 131, 37, 0.36);
+  --p-info-soft: rgba(96, 165, 250, 0.14);
+  --p-info-text: #93c5fd;
+  --p-warn-soft: rgba(251, 191, 36, 0.14);
+  --p-warn-text: #fcd34d;
+  --p-error-soft: rgba(248, 113, 113, 0.14);
+  --p-error-text: #fca5a5;
+  --p-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+}
+
+.pocket-theme-light {
+  --p-bg: #ffffff;
+  --p-bg-elevated: #f8f5f0;
+  --p-bg-subtle: #f2ede5;
+  --p-border: #e5ddd1;
+  --p-border-strong: #d4c8b7;
+  --p-text: #221d18;
+  --p-text-muted: #6c5e51;
+  --p-accent: #b3491a;
+  --p-accent-hover: #963a12;
+  --p-accent-text: #963a12;
+  --p-accent-ink: #ffffff;
+  --p-accent-soft: rgba(179, 73, 26, 0.11);
+  --p-accent-border: rgba(179, 73, 26, 0.32);
+  --p-info-soft: rgba(37, 99, 235, 0.1);
+  --p-info-text: #1d4ed8;
+  --p-warn-soft: rgba(217, 119, 6, 0.12);
+  --p-warn-text: #92400e;
+  --p-error-soft: rgba(220, 38, 38, 0.1);
+  --p-error-text: #b91c1c;
+  --p-shadow: 0 24px 60px rgba(45, 32, 18, 0.22);
+}
+
+/* Recipe toolbar button + sidebar nav item */
+.pocket-enrich-btn {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 999px !important;
+  cursor: pointer;
+}
+
+.pocket-enrich-btn--done::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.v-theme--dark .pocket-enrich-btn--done::after {
+  background: #e58325;
+  box-shadow: 0 0 0 2px rgba(17, 17, 19, 0.9);
+}
+
+.v-theme--light .pocket-enrich-btn--done::after {
+  background: #b3491a;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.95);
+}
+
+.pocket-enrich-btn--done:hover::after {
+  background: currentColor;
+  box-shadow: none;
+}
+
+.pocket-enrich-btn svg {
+  display: block;
+}
+
+.v-navigation-drawer .pocket-nav-ai-feed {
+  margin-top: 0 !important;
+}
+
+.pocket-nav-ai-feed .v-icon svg {
+  display: block;
+}
+
+/* Overlays */
+.pocket-overlay-backdrop,
+.pocket-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2600;
+  background: rgba(10, 10, 14, 0.56);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  font-family: inherit;
+  color: var(--p-text);
+}
+
+.pocket-overlay-backdrop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.pocket-drawer-backdrop {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Modal */
+.pocket-modal {
+  width: min(640px, 100%);
+  max-height: min(86vh, 760px);
+  display: flex;
+  flex-direction: column;
+  background: var(--p-bg);
+  border: 1px solid var(--p-border);
+  border-radius: 16px;
+  box-shadow: var(--p-shadow);
+  overflow: hidden;
+  animation: pocketPopIn 150ms ease-out;
+}
+
+@keyframes pocketPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.pocket-modal-header,
+.pocket-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--p-border);
+  background: var(--p-bg);
+  flex-shrink: 0;
+}
+
+.pocket-modal-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.pocket-accent-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--p-accent-soft);
+  color: var(--p-accent-text);
+  border: 1px solid var(--p-accent-border);
+  flex-shrink: 0;
+}
+
+.pocket-modal-title-wrap {
+  min-width: 0;
+}
+
+.pocket-modal-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  color: var(--p-text);
+}
+
+.pocket-modal-subtitle {
+  font-size: 0.82rem;
+  color: var(--p-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+.pocket-modal-body {
+  padding: 18px 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1 1 auto;
+}
+
+.pocket-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--p-border);
+  background: var(--p-bg-elevated);
+  flex-shrink: 0;
+}
+
+.pocket-footer-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+/* Buttons */
+.pocket-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--p-text-muted);
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.pocket-icon-btn:hover {
+  background: var(--p-bg-subtle);
+  border-color: var(--p-border);
+  color: var(--p-text);
+}
+
+.pocket-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 9px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: background-color 120ms ease, border-color 120ms ease, opacity 120ms ease;
+}
+
+.pocket-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pocket-btn--primary {
+  background: var(--p-accent);
+  color: var(--p-accent-ink);
+}
+
+.pocket-btn--primary:hover:not(:disabled) {
+  background: var(--p-accent-hover);
+}
+
+.pocket-btn--secondary {
+  background: var(--p-bg);
+  color: var(--p-text);
+  border-color: var(--p-border-strong);
+}
+
+.pocket-btn--secondary:hover:not(:disabled) {
+  background: var(--p-bg-subtle);
+}
+
+.pocket-btn--ghost {
+  background: transparent;
+  color: var(--p-text-muted);
+  padding-inline: 10px;
+}
+
+.pocket-btn--ghost:hover:not(:disabled) {
+  background: var(--p-bg-subtle);
+  color: var(--p-text);
+}
+
+.pocket-btn--danger-sm {
+  padding: 5px 10px;
+  font-size: 0.78rem;
+  background: var(--p-error-soft);
+  color: var(--p-error-text);
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+/* Meta chips & callouts */
+.pocket-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pocket-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  background: var(--p-bg-subtle);
+  color: var(--p-text-muted);
+  border: 1px solid var(--p-border);
+}
+
+.pocket-chip--accent {
+  background: var(--p-accent-soft);
+  color: var(--p-accent-text);
+  border-color: var(--p-accent-border);
+}
+
+.pocket-lead {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--p-text-muted);
+}
+
+.pocket-options-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--p-bg-elevated);
+  border: 1px solid var(--p-border);
+}
+
+.pocket-check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.pocket-check-row--static {
+  cursor: default;
+  opacity: 0.9;
+}
+
+.pocket-check-row input[type="checkbox"] {
+  margin-top: 3px;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--p-accent);
+  flex-shrink: 0;
+}
+
+.pocket-check-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.87rem;
+}
+
+.pocket-check-text strong {
+  font-weight: 600;
+  color: var(--p-text);
+}
+
+.pocket-check-text span {
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--p-text-muted);
+}
+
+.pocket-callout {
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--p-border);
+  background: var(--p-bg-elevated);
+}
+
+.pocket-callout--warn {
+  background: var(--p-warn-soft);
+  border-color: rgba(217, 119, 6, 0.35);
+}
+
+.pocket-callout--warn .pocket-callout-title {
+  color: var(--p-warn-text);
+}
+
+.pocket-callout--error {
+  background: var(--p-error-soft);
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+.pocket-callout--error .pocket-callout-title {
+  color: var(--p-error-text);
+}
+
+.pocket-callout--success {
+  background: var(--p-accent-soft);
+  border-color: var(--p-accent-border);
+}
+
+.pocket-callout--success .pocket-callout-title {
+  color: var(--p-accent-text);
+}
+
+.pocket-callout--info {
+  background: var(--p-info-soft);
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+.pocket-callout--info .pocket-callout-title {
+  color: var(--p-info-text);
+}
+
+.pocket-callout-title {
+  font-size: 0.92rem;
+  font-weight: 650;
+  margin-bottom: 4px;
+}
+
+.pocket-callout-title--icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pocket-callout-text {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--p-text);
+}
+
+.pocket-history-banner-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pocket-history-banner-top .pocket-callout-title {
+  margin-bottom: 0;
+}
+
+.pocket-history-revert-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pocket-history-meta {
+  font-size: 0.75rem;
+  color: var(--p-text-muted);
+  margin: 4px 0 6px;
+}
+
+/* Summary banner & selective category toggles */
+.pocket-summary-banner {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--p-accent-soft);
+  border: 1px solid var(--p-accent-border);
+}
+
+.pocket-summary-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--p-accent-text);
+  margin-bottom: 4px;
+}
+
+.pocket-summary-text {
+  font-size: 0.93rem;
+  font-weight: 600;
+  color: var(--p-text);
+  line-height: 1.4;
+}
+
+.pocket-toggle-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pocket-toggle-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: 1px solid var(--p-border-strong);
+  background: var(--p-bg-elevated);
+  color: var(--p-text-muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+.pocket-toggle-chip input {
+  accent-color: var(--p-accent);
+  margin: 0;
+}
+
+.pocket-toggle-chip.is-active {
+  border-color: var(--p-accent-border);
+  background: var(--p-accent-soft);
+  color: var(--p-text);
+}
+
+/* Step-by-step diff cards */
+.pocket-diff-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pocket-diff-step {
+  padding: 11px 13px;
+  border-radius: 10px;
+  background: var(--p-bg-elevated);
+  border: 1px solid var(--p-border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pocket-diff-step-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.pocket-step-num {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--p-accent-text);
+  flex-shrink: 0;
+}
+
+.pocket-step-snippet {
+  font-size: 0.82rem;
+  color: var(--p-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pocket-diff-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pocket-diff-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.pocket-diff-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pocket-diff-row--stack {
+  flex-direction: column;
+  gap: 5px;
+}
+
+.pocket-diff-row-label {
+  font-size: 0.72rem;
+  font-weight: 650;
+  color: var(--p-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  min-width: 108px;
+  padding-top: 3px;
+  flex-shrink: 0;
+}
+
+.pocket-heading-preview {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--p-bg);
+  border: 1px solid var(--p-border);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.pocket-heading-preview-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--p-accent-text);
+  line-height: 1.3;
+}
+
+.pocket-heading-preview-body {
+  font-size: 0.8rem;
+  color: var(--p-text-muted);
+  line-height: 1.45;
+}
+
+.pocket-parsed-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pocket-parsed-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.8rem;
+}
+
+.pocket-parsed-before {
+  color: var(--p-text-muted);
+}
+
+.pocket-parsed-arrow {
+  color: var(--p-text-muted);
+  font-size: 0.78rem;
+}
+
+.pocket-gen-step-text {
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--p-text);
+}
+
+.pocket-questions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pocket-question-card {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--p-bg-elevated);
+  border: 1px solid var(--p-border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pocket-question-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.pocket-question-title {
+  font-size: 0.89rem;
+  font-weight: 600;
+  color: var(--p-text);
+  line-height: 1.35;
+}
+
+.pocket-question-hint {
+  font-size: 0.78rem;
+  color: var(--p-text-muted);
+  line-height: 1.4;
+}
+
+.pocket-question-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pocket-q-option {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--p-border-strong);
+  background: var(--p-bg);
+  color: var(--p-text);
+  font-size: 0.79rem;
+  font-weight: 550;
+  cursor: pointer;
+  transition: all 120ms ease;
+}
+
+.pocket-q-option:hover {
+  border-color: var(--p-accent-border);
+  background: var(--p-accent-soft);
+}
+
+.pocket-q-option.is-selected {
+  background: var(--p-accent);
+  color: var(--p-accent-ink);
+  border-color: var(--p-accent);
+}
+
+.pocket-text-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--p-border-strong);
+  background: var(--p-bg);
+  color: var(--p-text);
+  font-family: inherit;
+  font-size: 0.82rem;
+  transition: border-color 120ms ease;
+}
+
+.pocket-text-input:focus {
+  border-color: var(--p-accent);
+}
+
+.pocket-extra-notes-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.pocket-extra-notes-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--p-text-muted);
+}
+
+.pocket-diff-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 0.76rem;
+  font-weight: 550;
+  line-height: 1.3;
+}
+
+.pocket-diff-pill--ing {
+  background: var(--p-accent-soft);
+  color: var(--p-text);
+  border: 1px solid var(--p-accent-border);
+}
+
+.pocket-diff-pill--timer {
+  background: var(--p-info-soft);
+  color: var(--p-info-text);
+  border: 1px solid rgba(59, 130, 246, 0.25);
+}
+
+.pocket-diff-pill--heading {
+  background: var(--p-warn-soft);
+  color: var(--p-warn-text);
+  border: 1px solid rgba(217, 119, 6, 0.28);
+}
+
+/* Loading spinner */
+.pocket-loading-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 36px 20px;
+  gap: 10px;
+}
+
+.pocket-spinner {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 3px solid var(--p-border-strong);
+  border-top-color: var(--p-accent);
+  animation: pocketSpin 0.8s linear infinite;
+}
+
+@keyframes pocketSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.pocket-loading-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--p-text);
+}
+
+.pocket-loading-sub {
+  font-size: 0.82rem;
+  color: var(--p-text-muted);
+  max-width: 380px;
+}
+
+/* AI Feed Slide-Over Drawer */
+.pocket-drawer {
+  width: min(480px, 100vw);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--p-bg);
+  border-left: 1px solid var(--p-border);
+  box-shadow: var(--p-shadow);
+  animation: pocketSlideIn 180ms ease-out;
+}
+
+@keyframes pocketSlideIn {
+  from {
+    transform: translateX(24px);
+    opacity: 0.6;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.pocket-drawer-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.pocket-feed-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 18px;
+  border-bottom: 1px solid var(--p-border);
+  background: var(--p-bg-elevated);
+  flex-shrink: 0;
+}
+
+.pocket-filter-pill {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--p-border);
+  background: var(--p-bg);
+  color: var(--p-text-muted);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 120ms ease;
+}
+
+.pocket-filter-pill:hover {
+  color: var(--p-text);
+  border-color: var(--p-border-strong);
+}
+
+.pocket-filter-pill.is-active {
+  background: var(--p-accent);
+  color: var(--p-accent-ink);
+  border-color: var(--p-accent);
+}
+
+.pocket-drawer-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 14px 18px;
+}
+
+.pocket-drawer-footer {
+  padding: 12px 18px;
+  border-top: 1px solid var(--p-border);
+  background: var(--p-bg-elevated);
+  flex-shrink: 0;
+}
+
+.pocket-drawer-settings-link {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--p-accent-text);
+  text-decoration: none;
+}
+
+.pocket-drawer-settings-link:hover {
+  text-decoration: underline;
+}
+
+.pocket-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 48px 20px;
+  gap: 8px;
+}
+
+.pocket-empty-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--p-bg-elevated);
+  border: 1px solid var(--p-border);
+  color: var(--p-accent-text);
+  margin-bottom: 4px;
+}
+
+.pocket-empty-title {
+  font-size: 0.96rem;
+  font-weight: 650;
+  color: var(--p-text);
+}
+
+.pocket-empty-sub {
+  margin: 0;
+  font-size: 0.83rem;
+  line-height: 1.5;
+  color: var(--p-text-muted);
+  max-width: 320px;
+}
+
+.pocket-feed-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pocket-feed-card {
+  padding: 13px 14px;
+  border-radius: 12px;
+  background: var(--p-bg-elevated);
+  border: 1px solid var(--p-border);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.pocket-feed-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pocket-feed-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pocket-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.71rem;
+  font-weight: 650;
+}
+
+.pocket-badge--kind {
+  background: var(--p-bg-subtle);
+  color: var(--p-text);
+  border: 1px solid var(--p-border-strong);
+}
+
+.pocket-badge--success {
+  background: var(--p-accent-soft);
+  color: var(--p-accent-text);
+}
+
+.pocket-badge--info {
+  background: var(--p-info-soft);
+  color: var(--p-info-text);
+}
+
+.pocket-badge--muted {
+  background: var(--p-bg-subtle);
+  color: var(--p-text-muted);
+}
+
+.pocket-badge--warn {
+  background: var(--p-warn-soft);
+  color: var(--p-warn-text);
+}
+
+.pocket-badge--error {
+  background: var(--p-error-soft);
+  color: var(--p-error-text);
+}
+
+.pocket-feed-time {
+  font-size: 0.74rem;
+  color: var(--p-text-muted);
+  white-space: nowrap;
+}
+
+.pocket-feed-recipe-row {
+  font-size: 0.92rem;
+  font-weight: 650;
+}
+
+.pocket-feed-recipe-link {
+  color: var(--p-text);
+  text-decoration: none;
+}
+
+.pocket-feed-recipe-link:hover {
+  color: var(--p-accent-text);
+  text-decoration: underline;
+}
+
+.pocket-feed-summary {
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--p-text);
+}
+
+.pocket-feed-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.75rem;
+  color: var(--p-text-muted);
+  margin-top: 2px;
+}
+
+.pocket-feed-meta-actions {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pocket-revert-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--p-border-strong);
+  background: var(--p-bg);
+  color: var(--p-text);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease;
+}
+
+.pocket-revert-btn:hover {
+  border-color: var(--p-error-text);
+  background: var(--p-error-soft);
+  color: var(--p-error-text);
+}
+
+.pocket-feed-revert-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.77rem;
+  color: var(--p-warn-text);
+  background: var(--p-warn-soft);
+  padding: 5px 8px;
+  border-radius: 7px;
+}
+
+.pocket-expand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  background: transparent;
+  color: var(--p-accent-text);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+
+.pocket-expand-btn--muted {
+  color: var(--p-text-muted);
+}
+
+.pocket-reload-banner {
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.pocket-prompt-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  margin-bottom: 10px;
+  border-radius: 9px;
+  background: var(--p-bg);
+  border: 1px solid var(--p-border);
+}
+
+.pocket-prompt-status {
+  font-size: 0.77rem;
+  font-weight: 600;
+  color: var(--p-text-muted);
+}
+
+.pocket-prompt-action-btn {
+  border: 1px solid var(--p-border-strong);
+  background: var(--p-bg-elevated);
+  color: var(--p-text);
+  border-radius: 6px;
+  padding: 3px 9px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pocket-prompt-action-btn:hover {
+  border-color: var(--p-accent-border);
+  color: var(--p-accent-text);
+}
+
+.pocket-prompt-action-btn--accent {
+  background: var(--p-accent-soft);
+  border-color: var(--p-accent-border);
+  color: var(--p-accent-text);
+}
+
+.pocket-expand-btn svg {
+  transition: transform 150ms ease;
+}
+
+.pocket-expand-btn.is-open svg {
+  transform: rotate(180deg);
+}
+
+.pocket-feed-details {
+  padding-top: 8px;
+  border-top: 1px solid var(--p-border);
+}
+
+.pocket-feed-error-text {
+  font-size: 0.8rem;
+  color: var(--p-error-text);
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.pocket-feed-org-pills {
+  margin-top: 8px;
+}
+
+@media (max-width: 560px) {
+  .pocket-overlay-backdrop {
+    padding: 10px;
+  }
+  .pocket-modal-footer {
+    flex-wrap: wrap;
+  }
+}
+
+/* Keyboard focus and screen-reader support for the AI panels */
+.pocket-modal:focus,
+.pocket-drawer:focus {
+  outline: none;
+}
+
+:is(.pocket-modal, .pocket-drawer) :is(button, a, input):focus-visible,
+.pocket-jump-link:focus-visible,
+.pocket-author:focus-visible,
+.pocket-enrich-btn:focus-visible,
+.pocket-nav-ai-feed:focus-visible {
+  outline: 2px solid var(--p-accent, currentColor) !important;
+  outline-offset: 2px;
+}
+
+.pocket-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Finger-sized controls on touch screens and phones */
+@media (pointer: coarse), (max-width: 599px) {
+  .pocket-icon-btn,
+  .custom-btn-group .v-btn.v-btn--icon {
+    width: 44px !important;
+    height: 44px !important;
+  }
+
+  .pocket-btn,
+  .pocket-filter-pill,
+  .pocket-revert-btn,
+  .pocket-expand-btn,
+  .pocket-prompt-action-btn,
+  .pocket-q-option,
+  .pocket-toggle-chip,
+  .pocket-text-input,
+  .pocket-drawer-settings-link {
+    min-height: 44px;
+  }
+
+  .pocket-filter-pill,
+  .pocket-q-option {
+    padding-inline: 14px;
+  }
+
+  .pocket-drawer-settings-link {
+    display: flex;
+    align-items: center;
+  }
+}
+
+/* Respect the system "reduce motion" setting (loading spinners keep turning, slowly) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+
+  .pocket-modal,
+  .pocket-drawer {
+    animation: none;
+  }
+
+  .pocket-spinner {
+    animation-duration: 2.4s;
+  }
+}

@@ -1,0 +1,40 @@
+# Changes
+
+- Pocketize existing project
+- Configure Mealie v3.33.0 as a v1alpha2 Compose Pocket
+- Show recipe images whole without cropping via UI stylesheet proxy
+- Split compound additive ingredients on import and prevent bogus NLP substitutions
+- Apply Modern Mealie UI theme with framed photos, glass action buttons, and cleaner dark styling
+- Bust Mealie PWA service worker cache when custom UI styles update
+- Switch Mealie UI theme to Editorial Minimal for dark mode and Crisp Kitchen for light mode
+- Fix recipe column width, flat header card borders, hero photo framing, and light-mode action icons
+- Fix light-mode pill and tooltip text contrast and remove flat wrapper borders
+- Restyle sidebar Create button to match Editorial Minimal dark and Crisp Kitchen light themes
+- Start ui-proxy alongside Mealie with faster 5s healthchecks to avoid update startup timeouts
+- Prevent stale 304 responses on HTML and service worker from hiding updated UI styles
+- Fix Create button icon alignment and add Pockets Edition badge next to Mealie title
+- Add manual AI recipe enrichment with change preview and persistent AI Feed log
+- Match AI Feed sidebar item typography, icon sizing, and alignment to native nav items
+- Add surgical one-click revert for applied AI recipe enrichments in the AI Feed and enrich modal
+- Block bogus full-text duplicate step titles from AI enrichment and clarify step diff previews
+- Show already-enriched indicator on recipe toolbar and prior AI history banner in Enrich modal
+- Support AI ingredient parsing and tag/category suggestions for recipes without instruction steps
+- Seed Pockets Edition AI prompt defaults cleanly without stock reset toggle
+- Add AI-generated clarifying questions and step generation for recipes without steps with preview and revert
+- Use official light and dark Pockets Edition SVG brand badges and left-align sidebar Create button
+- Move Pockets Edition badge to sidebar footer above Announcements and hug recipe hero image frame cleanly to photo bounds
+- Center Pockets Edition sidebar badge and pair recipe hero title and photo closely centered on the page
+- Move centered Pockets Edition badge directly under the sidebar user profile
+- Remove divider line above Pockets Edition sidebar badge
+- Place centered Pockets Edition badge in a ruled band above Announcements in the sidebar
+- Move centered Pockets Edition footer badge to the very bottom of the sidebar below Settings
+- Link sidebar Pockets Edition badge to the Pockets GitHub repository
+- Center recipe description text in the recipe detail hero and on recipe card hover overlays
+- Remove top-bar AI Feed icon and switch dark theme accents from green to Mealie orange
+- Fix card icon contrast, sticky recipe toolbar, mobile recipe layout, and AI panel focus and scrolling
+- Tidy recipe cards, filter buttons, step headings, ingredient text, and recipe page spacing
+- Offer Add steps and Generate with AI on recipes that have no steps
+- Give recipe titles more width and keep the hero photo beside the text
+- Redesign the phone recipe page with a full-width photo, author picture and compact details
+- Sort recipes by meal with AI so random dinners only pick dinners
+- Prepare Mealie Pocket v1.0.0 for GitHub and Pockets Hub with its own version number, README, and license

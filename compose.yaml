@@ -1,0 +1,68 @@
+services:
+  ui-proxy:
+    build:
+      context: ./pocket/proxy
+      dockerfile: Containerfile
+    restart: unless-stopped
+    mem_limit: 128m
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "8080"
+      UPSTREAM_URL: "http://mealie:9000"
+      DATA_DIR: "/data"
+      AI_API_KEY: "${AI_API_KEY:-}"
+    volumes:
+      - proxy-data:/data
+    depends_on:
+      - mealie
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:8080/api/app/about').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  mealie:
+    image: docker.io/hkotel/mealie:v3.33.0
+    restart: unless-stopped
+    mem_limit: 1g
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID
+    environment:
+      DB_ENGINE: sqlite
+      ALLOW_SIGNUP: "${ALLOW_SIGNUP:-false}"
+      PUID: "911"
+      PGID: "911"
+      TZ: "${TZ:-UTC}"
+      BASE_URL: "${BASE_URL:-http://localhost:9000}"
+      DEFAULT_GROUP: "${DEFAULT_GROUP:-Home}"
+      DEFAULT_HOUSEHOLD: "${DEFAULT_HOUSEHOLD:-Family}"
+      SMTP_HOST: "${SMTP_HOST:-}"
+      SMTP_PORT: "${SMTP_PORT:-587}"
+      SMTP_FROM_NAME: "${SMTP_FROM_NAME:-Mealie}"
+      SMTP_AUTH_STRATEGY: "${SMTP_AUTH_STRATEGY:-TLS}"
+      SMTP_FROM_EMAIL: "${SMTP_FROM_EMAIL:-}"
+      SMTP_USER: "${SMTP_USER:-}"
+      SMTP_PASSWORD: "${SMTP_PASSWORD:-}"
+    volumes:
+      - mealie-data:/app/data
+    healthcheck:
+      test: ["CMD", "/app/healthcheck.sh"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+volumes:
+  mealie-data:
+  proxy-data:

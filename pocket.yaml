@@ -1,0 +1,63 @@
+apiVersion: pockets.dev/v1alpha2
+kind: Pocket
+metadata:
+  id: "mealie"
+  name: "Mealie"
+  version: "1.0.0"
+  description: Self-hosted recipe manager, meal planner, and shopping list with a refreshed design and optional AI recipe tools.
+compatibility:
+  architectures: [arm64, amd64]
+  runtimePreference: docker
+compose:
+  file: compose.yaml
+  entrypoint:
+    service: "ui-proxy"
+    port: 8080
+    healthcheck: /api/app/about
+  volumeBindings:
+    mealie-data:
+      type: managed
+      backupPolicy: auto
+    proxy-data:
+      type: managed
+      backupPolicy: auto
+runtimeVariables:
+  - name: TZ
+    kind: plain
+    purpose: Server timezone for scheduled tasks and meal planning (IANA name, e.g. America/New_York; default UTC).
+  - name: BASE_URL
+    kind: plain
+    purpose: External base URL used for invitation links, password resets, and notifications (default http://localhost:9000).
+  - name: ALLOW_SIGNUP
+    kind: plain
+    purpose: Allow open user registration without an invite token (true or false; default false).
+  - name: DEFAULT_GROUP
+    kind: plain
+    purpose: Default group name assigned to new users (default Home).
+  - name: DEFAULT_HOUSEHOLD
+    kind: plain
+    purpose: Default household name assigned to new users (default Family).
+  - name: SMTP_HOST
+    kind: plain
+    purpose: Optional SMTP server hostname for sending invitations and password reset emails.
+  - name: SMTP_PORT
+    kind: plain
+    purpose: Optional SMTP server port (default 587).
+  - name: SMTP_FROM_NAME
+    kind: plain
+    purpose: Optional sender display name for outgoing emails (default Mealie).
+  - name: SMTP_FROM_EMAIL
+    kind: plain
+    purpose: Optional sender email address for outgoing emails.
+  - name: SMTP_AUTH_STRATEGY
+    kind: plain
+    purpose: Optional SMTP authentication/TLS strategy (TLS, SSL, or NONE; default TLS).
+  - name: SMTP_USER
+    kind: plain
+    purpose: Optional SMTP authentication username.
+  - name: SMTP_PASSWORD
+    kind: secret
+    purpose: Optional SMTP authentication password.
+  - name: AI_API_KEY
+    kind: secret
+    purpose: Optional API key for direct AI features (clarifying questions, step generation, and meal type suggestions) when your Mealie AI provider requires authentication; leave blank for keyless local servers like Ollama or LM Studio.

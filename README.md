@@ -20,7 +20,7 @@ It runs the official Mealie v3.33.0 image, with a small proxy in front that adds
 
 ## What Pockets Edition adds
 
-- **Custom design:** dark and light themes, and a new recipe page layout.
+- **Enhanced UI:** improved for desktop and mobile, with new dark and light themes.
 - **Meal types:** sort recipes into breakfast, lunch, dinner and so on, so the meal planner's random picks suit the meal.
 - **AI tools (optional):** add ingredient links, timers, tags and categories to recipes, or write missing steps. You approve changes first and can undo them from the AI Feed.
 

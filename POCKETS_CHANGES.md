@@ -40,3 +40,4 @@
 - Prepare Mealie Pocket v1.0.0 for GitHub and Pockets Hub with its own version number, README, and license
 - Show README screenshots side by side and simplify the feature descriptions
 - Shorten the README to features, install steps, and settings
+- Mention the enhanced desktop and mobile UI in the README

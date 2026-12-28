@@ -5,6 +5,7 @@
   window.__POCKET_UI_INITIALIZED__ = true;
 
   var SVG_NS = "http://www.w3.org/2000/svg";
+  var EMAIL_HELP_URL = "https://github.com/thetoasteth/mealie-pocket#inviting-people-and-sending-email";
 
   function el(tag, className, text) {
     var node = document.createElement(tag);
@@ -2960,6 +2961,108 @@
     };
   }
 
+  // Shown when an invitation email fails. Mealie only says "Error Sending Email", then
+  // closes its dialog and takes the invite link with it.
+  function openInviteNotSentDialog(invite, reason) {
+    var link = window.location.origin + "/register?token=" + encodeURIComponent(invite.token);
+    var title = reason ? "Mealie couldn't send the email" : "Email isn't set up yet";
+    var copied = false;
+
+    function copyLink() {
+      var input = dialog.backdrop.querySelector(".pocket-text-input");
+      function done() {
+        copied = true;
+        dialog.render("copy");
+      }
+      function copySelection() {
+        input.select();
+        if (document.execCommand("copy")) done();
+      }
+      // The clipboard API is missing on plain http addresses.
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link).then(done, copySelection);
+      } else {
+        copySelection();
+      }
+    }
+
+    var dialog = openMealDialog({
+      title: "Invitation not sent",
+      subtitle: "You can still share the link yourself",
+      isBusy: function () {
+        return false;
+      },
+      build: function (body, footer) {
+        body.appendChild(
+          callout(
+            "warn",
+            title,
+            reason
+              ? "Check the SMTP settings in this Pocket's runtime variables. The error was: " + reason
+              : "To send invitations from Mealie, set SMTP_HOST and SMTP_FROM_EMAIL in this Pocket's runtime " +
+                  "variables, plus SMTP_USER and SMTP_PASSWORD if your email provider needs a login. " +
+                  "Then restart the Pocket."
+          )
+        );
+        body.appendChild(el("p", "pocket-meal-note", "Or send this link to " + invite.email + " yourself:"));
+        var input = el("input", "pocket-text-input");
+        input.type = "text";
+        input.readOnly = true;
+        input.value = link;
+        input.setAttribute("aria-label", "Invite link");
+        input.addEventListener("focus", function () {
+          input.select();
+        });
+        body.appendChild(keyed(input, "link"));
+
+        var right = el("div", "pocket-footer-right");
+        var help = el("a", "pocket-btn pocket-btn--secondary", "Email setup help");
+        help.href = EMAIL_HELP_URL;
+        help.target = "_blank";
+        help.rel = "noopener noreferrer";
+        right.appendChild(keyed(help, "help"));
+        right.appendChild(
+          button("pocket-btn pocket-btn--primary", copied ? "Copied" : "Copy link", copyLink, "copy")
+        );
+        footer.appendChild(right);
+        return { view: "link", message: copied ? "Link copied" : title };
+      },
+    });
+  }
+
+  // Mealie answers 200 even when the email fails. It gives no reason if SMTP isn't set up.
+  function watchInviteEmailRequests() {
+    if (!window.XMLHttpRequest) return;
+    var proto = window.XMLHttpRequest.prototype;
+    var origOpen = proto.open;
+    var origSend = proto.send;
+    proto.open = function (method, url) {
+      this.__pocketInviteEmail =
+        String(method).toUpperCase() === "POST" &&
+        /\/api\/households\/invitations\/email(?:\?|$)/.test(String(url));
+      return origOpen.apply(this, arguments);
+    };
+    proto.send = function (body) {
+      if (this.__pocketInviteEmail) {
+        this.addEventListener("load", function () {
+          if (this.status !== 200) return;
+          try {
+            var result = typeof this.response === "string" ? JSON.parse(this.response) : this.response;
+            var invite = JSON.parse(body);
+            if (result.success !== false || !invite.token) return;
+            // Let Mealie close its own dialog first, so it doesn't take the focus back.
+            setTimeout(function () {
+              openInviteNotSentDialog(invite, result.error);
+            }, 350);
+          } catch (_) {
+            // Leave Mealie's own behaviour in place.
+          }
+        });
+      }
+      return origSend.apply(this, arguments);
+    };
+  }
+
   function syncMealTypesButton() {
     var onPlanner = /^\/household\/mealplan\/planner(?:\/|$)/.test(window.location.pathname);
     var btn = document.querySelector(".pocket-meal-types-btn");
@@ -3792,6 +3895,7 @@
     try {
       installNavigationHooks();
       watchRandomMealRequests();
+      watchInviteEmailRequests();
       scheduleSync();
       // Turning the phone changes whether the jump button is needed. Ignore height-only
       // changes, which happen whenever the browser's bars slide away.

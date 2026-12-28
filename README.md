@@ -45,6 +45,27 @@ If your provider needs an API key, also set `AI_API_KEY` in Pockets **Runtime va
 
 AI features send recipe text to the provider you choose.
 
+## Inviting people and sending email
+
+Create an invite link from your Mealie profile page, then either copy it and send it yourself, or have Mealie email it.
+
+If people will open Mealie at an address other than `localhost`, set `BASE_URL` to that address first. Otherwise the links in Mealie's emails won't work for them.
+
+Email is off until you set it up. Without it, Mealie can't send invitations or password resets, and its **Forgot password** page says an email was sent even though none was.
+
+To turn it on, add these in Pockets **Runtime variables**, then restart the Pocket. This example is for Gmail:
+
+| Variable | Value |
+| --- | --- |
+| `SMTP_HOST` | `smtp.gmail.com` |
+| `SMTP_PORT` | `587` |
+| `SMTP_AUTH_STRATEGY` | `TLS` |
+| `SMTP_FROM_EMAIL` | Your Gmail address |
+| `SMTP_USER` | Your Gmail address |
+| `SMTP_PASSWORD` | A Google [app password](https://support.google.com/accounts/answer/185833), not your normal password |
+
+For other providers, use the SMTP details they give you. To check that it works, send a test email from Mealie's **Site Settings** page as an admin.
+
 ## Runtime variables
 
 All variables are optional.
@@ -57,7 +78,7 @@ All variables are optional.
 | `DEFAULT_GROUP` | `plain` | `Home` | Default group for new users |
 | `DEFAULT_HOUSEHOLD` | `plain` | `Family` | Default household for new users |
 | `AI_API_KEY` | `secret` | *(empty)* | API key for the AI tools that contact your provider directly |
-| `SMTP_HOST` | `plain` | *(empty)* | SMTP server for invitations and password resets |
+| `SMTP_HOST` | `plain` | *(empty)* | SMTP server for invitations and password resets. See [Inviting people and sending email](#inviting-people-and-sending-email) |
 | `SMTP_PORT` | `plain` | `587` | SMTP port |
 | `SMTP_FROM_NAME` | `plain` | `Mealie` | Sender display name |
 | `SMTP_FROM_EMAIL` | `plain` | *(empty)* | Sender email address |

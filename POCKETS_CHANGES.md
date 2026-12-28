@@ -41,3 +41,4 @@
 - Show README screenshots side by side and simplify the feature descriptions
 - Shorten the README to features, install steps, and settings
 - Mention the enhanced desktop and mobile UI in the README
+- Explain how to set up email when an invitation cannot be sent, and offer the invite link to copy

@@ -36,7 +36,13 @@ runtimeVariables:
     purpose: Default group name assigned to new users (default Home).
   - name: DEFAULT_HOUSEHOLD
     kind: plain
-    purpose: Default household name assigned to new users (default Family).
+    purpose: Household for the first admin account (default Family). People who join through OIDC sign-in use NEW_USER_HOUSEHOLD.
+  - name: NEW_USER_HOUSEHOLD
+    kind: plain
+    purpose: Household for accounts that OIDC sign-in creates, so new people don't share your meal plans and shopping lists. Created if it doesn't exist (default Guests).
+  - name: TOKEN_TIME
+    kind: plain
+    purpose: How long people stay signed in to Mealie without using it, in hours (default 720, which is 30 days).
   - name: SMTP_HOST
     kind: plain
     purpose: Optional SMTP server hostname for sending invitations and password reset emails.
@@ -76,6 +82,15 @@ runtimeVariables:
   - name: OIDC_SIGNUP_ENABLED
     kind: plain
     purpose: Create a Mealie account for anyone who signs in through OIDC without one (true or false; default false).
+  - name: OIDC_AUTO_REDIRECT
+    kind: plain
+    purpose: Skip Mealie's login page and go straight to your OIDC service (true or false; default false). Password sign-in stays available at /login?direct=1.
+  - name: OIDC_NAME_CLAIM
+    kind: plain
+    purpose: Where to find a person's name in what your OIDC service sends (default name). Use email if it doesn't send names.
+  - name: OIDC_REQUIRES_EMAIL_VERIFICATION
+    kind: plain
+    purpose: Only accept people whose email your OIDC service marks as verified (true or false; default true). Turn off only for a service that checks every email but doesn't say so.
   - name: AI_API_KEY
     kind: secret
     purpose: Optional API key for direct AI features (clarifying questions, step generation, and meal type suggestions) when your Mealie AI provider requires authentication; leave blank for keyless local servers like Ollama or LM Studio.

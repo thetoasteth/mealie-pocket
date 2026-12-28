@@ -85,7 +85,34 @@ This is optional and off by default. It adds a sign-in button for any OpenID Con
 
 The button only works when Mealie is opened at the `BASE_URL` address, because that is where the service sends people back to.
 
-People need a Mealie account with the same email address, and the service must mark that email as verified. To create accounts automatically instead, set `OIDC_SIGNUP_ENABLED` to `true`. Anyone your service lets in can then join, so only do this with a service you control.
+People need a Mealie account with the same email address, and the service must mark that email as verified. To create accounts automatically instead, set `OIDC_SIGNUP_ENABLED` to `true`. Anyone your service lets in can then join, so only do this with a service where you choose who gets in. Google on its own lets in anyone with a Google account.
+
+New accounts go into a separate household called `Guests`, so people can see your recipes but not your meal plans or shopping lists. Everyone in `Guests` shares one meal plan and set of shopping lists. To use a different household, set `NEW_USER_HOUSEHOLD`. As an admin, you can move people to another household later. New people whose username is their email address are asked to choose a username on their first visit.
+
+To skip Mealie's login page, set `OIDC_AUTO_REDIRECT` to `true`. You can still sign in with a password at `/login?direct=1`.
+
+### One sign-in with Cloudflare Access
+
+If you share Mealie through [Cloudflare Access](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/self-hosted-public-app/), it can also sign people in to Mealie, so they don't need a Mealie password.
+
+1. In Cloudflare, open **Zero Trust > Access controls > Applications** and create a **SaaS application**. Enter `Mealie` as the name and choose **OIDC**.
+2. Set the redirect URL to your Mealie address followed by `/login`, for example `https://mealie.example.com/login`.
+3. Add the same **Allow** policy that protects your Mealie address, so both have the same guest list.
+4. Add these in Pockets **Runtime variables**, then restart the Pocket:
+
+| Variable | Value |
+| --- | --- |
+| `BASE_URL` | Your Mealie address, for example `https://mealie.example.com` |
+| `OIDC_AUTH_ENABLED` | `true` |
+| `OIDC_CONFIGURATION_URL` | The **Configuration endpoint** from Cloudflare |
+| `OIDC_CLIENT_ID` | The **Client ID** from Cloudflare |
+| `OIDC_CLIENT_SECRET` | The **Client secret** from Cloudflare |
+| `OIDC_PROVIDER_NAME` | `Cloudflare` |
+| `OIDC_NAME_CLAIM` | `email`, because people who sign in with an emailed code have no name in Cloudflare |
+| `OIDC_SIGNUP_ENABLED` | `true` |
+| `OIDC_AUTO_REDIRECT` | `true` |
+
+If sign-in is refused, Cloudflare may not be marking emails as verified. When everyone signs in with an emailed code or Google, it is safe to set `OIDC_REQUIRES_EMAIL_VERIFICATION` to `false`, because both prove that the person owns the address.
 
 LDAP and reverse proxy sign-in are turned off in this Pocket.
 
@@ -99,7 +126,9 @@ All variables are optional.
 | `BASE_URL` | `plain` | `http://localhost:9000` | Address used in invitation links, password resets, notifications, and OIDC sign-in. Set it to your Pocket's own address if you use these |
 | `ALLOW_SIGNUP` | `plain` | `false` | Allow registration without an invitation |
 | `DEFAULT_GROUP` | `plain` | `Home` | Default group for new users |
-| `DEFAULT_HOUSEHOLD` | `plain` | `Family` | Default household for new users |
+| `DEFAULT_HOUSEHOLD` | `plain` | `Family` | Household for the first admin account |
+| `NEW_USER_HOUSEHOLD` | `plain` | `Guests` | Household for accounts created by OIDC sign-in. Made if it doesn't exist |
+| `TOKEN_TIME` | `plain` | `720` | Hours people stay signed in to Mealie without using it |
 | `AI_API_KEY` | `secret` | *(empty)* | API key for the AI tools that contact your provider directly |
 | `SMTP_HOST` | `plain` | *(empty)* | SMTP server for invitations and password resets. See [Inviting people and sending email](#inviting-people-and-sending-email) |
 | `SMTP_PORT` | `plain` | `587` | SMTP port |
@@ -114,6 +143,9 @@ All variables are optional.
 | `OIDC_CLIENT_SECRET` | `secret` | *(empty)* | OIDC client secret |
 | `OIDC_PROVIDER_NAME` | `plain` | `OAuth` | Name shown on the sign-in button |
 | `OIDC_SIGNUP_ENABLED` | `plain` | `false` | Create accounts for new people who sign in through OIDC |
+| `OIDC_AUTO_REDIRECT` | `plain` | `false` | Skip Mealie's login page and go straight to your OIDC service |
+| `OIDC_NAME_CLAIM` | `plain` | `name` | Where to find a person's name in what the service sends |
+| `OIDC_REQUIRES_EMAIL_VERIFICATION` | `plain` | `true` | Only accept emails the service marks as verified |
 
 ## Storage
 

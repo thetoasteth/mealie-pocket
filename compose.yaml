@@ -30,6 +30,11 @@ services:
 
   mealie:
     image: docker.io/hkotel/mealie:v3.33.0
+    # run.sh sets up file ownership, drops root, then runs `mealie`, which start.py stands in for.
+    entrypoint: ["/bin/bash", "-c", "install -m 755 /opt/pocket/start.py /opt/mealie/bin/mealie && exec /app/run.sh"]
+    configs:
+      - source: mealie-start
+        target: /opt/pocket/start.py
     restart: unless-stopped
     mem_limit: 1g
     cap_add:
@@ -47,6 +52,10 @@ services:
       BASE_URL: "${BASE_URL:-http://localhost:9000}"
       DEFAULT_GROUP: "${DEFAULT_GROUP:-Home}"
       DEFAULT_HOUSEHOLD: "${DEFAULT_HOUSEHOLD:-Family}"
+      # Read by pocket/mealie/start.py, not by Mealie.
+      NEW_USER_HOUSEHOLD: "${NEW_USER_HOUSEHOLD:-Guests}"
+      # Hours. Mealie's own default is 48, which signs people out after a weekend away.
+      TOKEN_TIME: "${TOKEN_TIME:-720}"
       SMTP_HOST: "${SMTP_HOST:-}"
       SMTP_PORT: "${SMTP_PORT:-587}"
       SMTP_FROM_NAME: "${SMTP_FROM_NAME:-Mealie}"
@@ -61,6 +70,11 @@ services:
       OIDC_PROVIDER_NAME: "${OIDC_PROVIDER_NAME:-OAuth}"
       # Mealie defaults this to true, which lets anyone the provider accepts create an account.
       OIDC_SIGNUP_ENABLED: "${OIDC_SIGNUP_ENABLED:-false}"
+      OIDC_AUTO_REDIRECT: "${OIDC_AUTO_REDIRECT:-false}"
+      OIDC_NAME_CLAIM: "${OIDC_NAME_CLAIM:-name}"
+      OIDC_REQUIRES_EMAIL_VERIFICATION: "${OIDC_REQUIRES_EMAIL_VERIFICATION:-true}"
+      # Otherwise OIDC sign-ins end when the browser closes, whatever TOKEN_TIME says.
+      OIDC_REMEMBER_ME: "true"
       # OIDC_USER_GROUP and OIDC_ADMIN_GROUP are left out: Mealie treats a blank value as a
       # required group and refuses every sign-in.
       LDAP_AUTH_ENABLED: "false"
@@ -74,6 +88,10 @@ services:
       timeout: 5s
       retries: 12
       start_period: 30s
+
+configs:
+  mealie-start:
+    file: ./pocket/mealie/start.py
 
 volumes:
   mealie-data:

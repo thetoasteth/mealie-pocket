@@ -3063,6 +3063,98 @@
     };
   }
 
+  function isSameText(a, b) {
+    return String(a || "").trim().toLowerCase() === String(b || "").trim().toLowerCase();
+  }
+
+  // OIDC accounts start with the person's email address as their username, which everyone in
+  // the group would see on recipes and comments. Ask for something better on the first visit.
+  function openChooseUsernameDialog(user) {
+    var hasRealName = Boolean(user.fullName) && !isSameText(user.fullName, user.email);
+    var state = { phase: "edit", name: hasRealName ? user.fullName : "", error: "" };
+
+    function save() {
+      var name = state.name.trim();
+      state.error = "";
+      if (!name) state.error = "Enter a username.";
+      else if (name.indexOf("@") !== -1) state.error = "Choose a username that isn't an email address.";
+      if (state.error) {
+        dialog.render("username");
+        return;
+      }
+      state.phase = "saving";
+      dialog.render();
+      var update = Object.assign({}, user, { username: name, fullName: hasRealName ? user.fullName : "" });
+      apiFetch("/api/users/" + user.id, { method: "PUT", body: update })
+        .then(function () {
+          window.location.reload();
+        })
+        .catch(function () {
+          state.phase = "edit";
+          state.error = "Mealie couldn't save that username. Someone may already be using it, so try another.";
+          dialog.render("username");
+        });
+    }
+
+    var dialog = openMealDialog({
+      title: "Welcome to Mealie",
+      subtitle: "Choose a username",
+      isBusy: function () {
+        return state.phase === "saving";
+      },
+      build: function (body, footer) {
+        if (state.phase === "saving") {
+          body.appendChild(loadingBox("Saving\u2026"));
+          return { view: "saving", message: "Saving\u2026" };
+        }
+        if (state.error) body.appendChild(callout("warn", "Not saved", state.error));
+        body.appendChild(
+          el(
+            "p",
+            "pocket-meal-note",
+            "Other people see it on your recipes and comments. You can change it later in your profile."
+          )
+        );
+        var input = el("input", "pocket-text-input");
+        input.type = "text";
+        input.maxLength = 50;
+        input.autocomplete = "nickname";
+        input.placeholder = "For example, Sam";
+        input.setAttribute("aria-label", "Username");
+        input.value = state.name;
+        input.addEventListener("input", function () {
+          state.name = input.value;
+        });
+        input.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" && !e.isComposing) save();
+        });
+        body.appendChild(keyed(input, "username"));
+        var right = el("div", "pocket-footer-right");
+        right.appendChild(button("pocket-btn pocket-btn--primary", "Save", save, "save"));
+        footer.appendChild(right);
+        return { view: "edit", message: state.error || "Choose a username" };
+      },
+    });
+    dialog.render("username");
+  }
+
+  var usernameCheckedFor = null;
+
+  function syncChooseUsername() {
+    var token = getAuthToken();
+    if (!token || usernameCheckedFor === token || activeMealDialog) return;
+    if (/^\/(?:login|register)(?:\/|$)/.test(window.location.pathname)) return;
+    // Set before the request, so a failure is not retried in a loop.
+    usernameCheckedFor = token;
+    apiFetch("/api/users/self")
+      .then(function (user) {
+        if (user.authMethod !== "OIDC" || !isSameText(user.username, user.email)) return;
+        if (activeMealDialog) usernameCheckedFor = null;
+        else openChooseUsernameDialog(user);
+      })
+      .catch(function () {});
+  }
+
   function syncMealTypesButton() {
     var onPlanner = /^\/household\/mealplan\/planner(?:\/|$)/.test(window.location.pathname);
     var btn = document.querySelector(".pocket-meal-types-btn");
@@ -3853,6 +3945,7 @@
         syncEmptyStepsPrompt();
         syncMealTypesButton();
         syncMealSuggestion();
+        syncChooseUsername();
         if (activeMealDialog) applyThemeClass(activeMealDialog.backdrop);
         if (activeModalBackdrop) applyThemeClass(activeModalBackdrop);
         if (activeFeedBackdrop) applyThemeClass(activeFeedBackdrop);

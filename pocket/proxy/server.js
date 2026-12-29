@@ -162,8 +162,18 @@ function injectStylesheet(html, cssHash) {
   return `${html}${tag}`;
 }
 
-function injectPocketAssets(html, cssHash, uiHash) {
-  let out = injectStylesheet(html, cssHash);
+function injectSignInScript(html, signInJs) {
+  if (!signInJs || html.includes('id="pocket-sign-in"')) return html;
+  // First in <head>, so it runs before anything is drawn. A function keeps "$" in the script literal.
+  return html.replace(/<head[^>]*>/i, (head) => `${head}<script id="pocket-sign-in">${signInJs}</script>`);
+}
+
+function isEnabled(value) {
+  return /^(?:true|1|yes|on|t|y)$/i.test(String(value || "").trim());
+}
+
+function injectPocketAssets(html, cssHash, uiHash, signInJs = "") {
+  let out = injectSignInScript(injectStylesheet(html, cssHash), signInJs);
   if (!uiHash || out.includes('id="pocket-custom-js"')) return out;
   const scriptTag = `<script id="pocket-custom-js" defer src="${UI_JS_ROUTE}?v=${uiHash}"></script>`;
   if (/<\/head>/i.test(out)) {
@@ -640,7 +650,7 @@ function loadBrandAssets(assetsDir) {
   return assets;
 }
 
-function createProxyServer({ upstreamUrl, cssContent, uiJsContent, assetsDir, dataDir, aiApiKey }) {
+function createProxyServer({ upstreamUrl, cssContent, uiJsContent, assetsDir, dataDir, aiApiKey, signInJs = "" }) {
   const resolvedAiApiKey = typeof aiApiKey === "string" ? aiApiKey : process.env.AI_API_KEY || "";
   const upstream = new URL(upstreamUrl);
   const upstreamPort = upstream.port
@@ -665,7 +675,8 @@ function createProxyServer({ upstreamUrl, cssContent, uiJsContent, assetsDir, da
   const uiHash = uiJsText ? computeHash(uiJsText) : "";
   const uiEtag = uiHash ? `"${uiHash}"` : "";
 
-  const assetHash = uiHash ? computeHash(`${cssHash}:${uiHash}`) : cssHash;
+  const assetHash =
+    uiHash || signInJs ? computeHash([cssHash, uiHash, signInJs].filter(Boolean).join(":")) : cssHash;
   const brandAssets = loadBrandAssets(assetsDir);
   const upstreamClient = createUpstreamClient(upstream.hostname, upstreamPort);
   const aiFeed = createAiFeedStore({ dataDir });
@@ -2452,7 +2463,7 @@ function createProxyServer({ upstreamUrl, cssContent, uiJsContent, assetsDir, da
                 const text = decoded.buffer.toString("utf8");
                 const updatedText = shouldRewriteSw
                   ? patchServiceWorker(text, assetHash)
-                  : injectPocketAssets(text, cssHash, uiHash);
+                  : injectPocketAssets(text, cssHash, uiHash, signInJs);
                 outBuffer = encodeBody(Buffer.from(updatedText, "utf8"), decoded.codec);
                 if (responseHeaders.etag) {
                   responseHeaders.etag = tagEtag(responseHeaders.etag, assetHash);
@@ -2581,8 +2592,12 @@ if (require.main === module) {
   const aiApiKey = process.env.AI_API_KEY || "";
   const cssContent = fs.readFileSync(cssPath, "utf8");
   const uiJsContent = fs.existsSync(uiJsPath) ? fs.readFileSync(uiJsPath, "utf8") : "";
+  const signInJs =
+    isEnabled(process.env.OIDC_AUTH_ENABLED) && isEnabled(process.env.OIDC_AUTO_REDIRECT)
+      ? fs.readFileSync(path.join(__dirname, "sign-in.js"), "utf8")
+      : "";
 
-  const server = createProxyServer({ upstreamUrl, cssContent, uiJsContent, dataDir, aiApiKey });
+  const server = createProxyServer({ upstreamUrl, cssContent, uiJsContent, dataDir, aiApiKey, signInJs });
   server.listen(port, host, () => {
     console.log(`Mealie UI proxy listening on http://${host}:${port} -> ${upstreamUrl}`);
   });

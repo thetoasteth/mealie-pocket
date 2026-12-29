@@ -46,3 +46,5 @@
 - Show the username on recipe comments and timeline entries when there is no full name
 - Add optional OIDC sign-in, and keep LDAP and reverse proxy sign-in off
 - Support one sign-in through services such as Cloudflare Access, put new people in a Guests household and ask them for a username, and keep people signed in for 30 days
+- Add the PKCE and email verification settings to the Cloudflare sign-in steps
+- Go straight into Mealie after single sign-in instead of showing its login page first

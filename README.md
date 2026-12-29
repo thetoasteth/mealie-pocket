@@ -89,14 +89,14 @@ People need a Mealie account with the same email address, and the service must m
 
 New accounts go into a separate household called `Guests`, so people can see your recipes but not your meal plans or shopping lists. Everyone in `Guests` shares one meal plan and set of shopping lists. To use a different household, set `NEW_USER_HOUSEHOLD`. As an admin, you can move people to another household later. New people whose username is their email address are asked to choose a username on their first visit.
 
-To skip Mealie's login page, set `OIDC_AUTO_REDIRECT` to `true`. You can still sign in with a password at `/login?direct=1`.
+To skip Mealie's login page, set `OIDC_AUTO_REDIRECT` to `true`. People then see a short "Signing you in…" screen instead. You can still sign in with a password at `/login?direct=1`.
 
 ### One sign-in with Cloudflare Access
 
 If you share Mealie through [Cloudflare Access](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/self-hosted-public-app/), it can also sign people in to Mealie, so they don't need a Mealie password.
 
 1. In Cloudflare, open **Zero Trust > Access controls > Applications** and create a **SaaS application**. Enter `Mealie` as the name and choose **OIDC**.
-2. Set the redirect URL to your Mealie address followed by `/login`, for example `https://mealie.example.com/login`.
+2. Set the redirect URL to your Mealie address followed by `/login`, for example `https://mealie.example.com/login`, and turn on **Proof Key for Code Exchange (PKCE)**.
 3. Add the same **Allow** policy that protects your Mealie address, so both have the same guest list.
 4. Add these in Pockets **Runtime variables**, then restart the Pocket:
 
@@ -109,10 +109,11 @@ If you share Mealie through [Cloudflare Access](https://developers.cloudflare.co
 | `OIDC_CLIENT_SECRET` | The **Client secret** from Cloudflare |
 | `OIDC_PROVIDER_NAME` | `Cloudflare` |
 | `OIDC_NAME_CLAIM` | `email`, because people who sign in with an emailed code have no name in Cloudflare |
+| `OIDC_REQUIRES_EMAIL_VERIFICATION` | `false`, because Cloudflare may not tell Mealie that an email is verified |
 | `OIDC_SIGNUP_ENABLED` | `true` |
-| `OIDC_AUTO_REDIRECT` | `true` |
+| `OIDC_AUTO_REDIRECT` | `true`, so people skip Mealie's login page |
 
-If sign-in is refused, Cloudflare may not be marking emails as verified. When everyone signs in with an emailed code or Google, it is safe to set `OIDC_REQUIRES_EMAIL_VERIFICATION` to `false`, because both prove that the person owns the address.
+Turning off `OIDC_REQUIRES_EMAIL_VERIFICATION` is safe when everyone signs in to Cloudflare with an emailed code or Google, because both prove that the person owns the address. Leave it on if you use a sign-in service that doesn't check email addresses. If Mealie says "Invalid Credentials" after someone signs in through Cloudflare, check this setting and `OIDC_NAME_CLAIM` first.
 
 LDAP and reverse proxy sign-in are turned off in this Pocket.
 

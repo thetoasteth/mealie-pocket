@@ -6,6 +6,7 @@ const http = require("node:http");
 const os = require("node:os");
 const path = require("node:path");
 const { after, afterEach, before, beforeEach, describe, it } = require("node:test");
+const vm = require("node:vm");
 const zlib = require("node:zlib");
 
 const {
@@ -15,6 +16,7 @@ const {
   UI_JS_ROUTE,
   computeHash,
   createProxyServer,
+  injectPocketAssets,
 } = require("./server");
 const { extractJsonObject, resolveChatCompletionsUrl } = require("./ai-client");
 const { createAiFeedStore } = require("./ai-feed");
@@ -2645,5 +2647,190 @@ describe("username shown when there is no full name", () => {
 
     events = [{ subject: " made this", eventType: "comment", userId: "gone" }];
     assert.equal((await getJson("/api/recipes/timeline/events")).items[0].subject, " made this");
+  });
+});
+
+describe("Skipping Mealie's login page", () => {
+  const signInJs = fs.readFileSync(path.join(__dirname, "sign-in.js"), "utf8");
+
+  async function openPage(url, { cookie = "", about = {}, onLine = true } = {}) {
+    const location = new URL(url, "https://mealie.example.com");
+    const classes = new Set();
+    const page = { wentTo: null, stoppedLoading: false, fetches: [], timers: new Map() };
+    let timerId = 0;
+    const navigate = (state, title, next) => {
+      location.href = new URL(next, location).href;
+    };
+    const window = {
+      location: {
+        get pathname() {
+          return location.pathname;
+        },
+        get search() {
+          return location.search;
+        },
+        replace: (next) => {
+          page.wentTo = next;
+        },
+      },
+      history: { pushState: navigate, replaceState: navigate },
+      addEventListener() {},
+      matchMedia: () => ({ matches: false }),
+      fetch: async (path, options) => {
+        page.fetches.push({ path, options });
+        if (about === "redirect") return { type: "opaqueredirect", ok: false };
+        if (about === "unreachable") throw new TypeError("Failed to fetch");
+        return { type: "basic", ok: true, json: async () => about };
+      },
+    };
+    vm.runInNewContext(signInJs, {
+      window,
+      navigator: { onLine },
+      localStorage: { getItem: () => null },
+      URLSearchParams,
+      setTimeout: (fn) => {
+        page.timers.set(++timerId, fn);
+        return timerId;
+      },
+      clearTimeout: (id) => page.timers.delete(id),
+      document: {
+        cookie,
+        documentElement: {
+          classList: {
+            add: (name) => classes.add(name),
+            remove: (name) => classes.delete(name),
+            contains: (name) => classes.has(name),
+          },
+        },
+        head: { appendChild() {} },
+        createElement: () => ({}),
+        write: () => {
+          page.stoppedLoading = true;
+        },
+      },
+    });
+    await new Promise((resolve) => setImmediate(resolve));
+    page.isCovered = () => classes.has("pocket-signing-in");
+    page.push = (next) => window.history.pushState({}, "", next);
+    page.runTimers = () => {
+      const due = [...page.timers.values()];
+      page.timers.clear();
+      due.forEach((fn) => fn());
+    };
+    return page;
+  }
+
+  const SESSION = "other=1; mealie.access_token=abc";
+
+  it("goes straight to sign-in without loading Mealie", async () => {
+    for (const url of ["/", "/login"]) {
+      const page = await openPage(url, { about: { defaultGroupSlug: null } });
+      assert.equal(page.wentTo, "/api/auth/oauth", url);
+      assert.equal(page.stoppedLoading, true, url);
+      assert.equal(page.isCovered(), true, url);
+    }
+  });
+
+  it("still shows public recipes to people who are signed out", async () => {
+    const home = await openPage("/", { about: { defaultGroupSlug: "home" } });
+    assert.equal(home.wentTo, "/g/home");
+    const recipe = await openPage("/g/home/r/soup");
+    assert.equal(recipe.wentTo, null);
+    assert.equal(recipe.isCovered(), false);
+  });
+
+  it("covers the login page until the next page is drawn", async () => {
+    const page = await openPage("/login?code=abc&state=def");
+    assert.equal(page.wentTo, null);
+    assert.equal(page.stoppedLoading, false);
+    assert.equal(page.isCovered(), true);
+    page.push("/");
+    page.push("/g/home");
+    assert.equal(page.isCovered(), true);
+    page.runTimers();
+    assert.equal(page.isCovered(), false);
+  });
+
+  it("keeps the cover on through Mealie's blank start page", async () => {
+    const page = await openPage("/login?code=abc&state=def");
+    page.push("/");
+    assert.equal(page.timers.size, 1, "only the safety limit is waiting");
+    assert.equal(page.isCovered(), true);
+  });
+
+  it("leaves the password page and sign-in errors visible", async () => {
+    const direct = await openPage("/login?direct=1");
+    assert.equal(direct.wentTo, null);
+    assert.equal(direct.isCovered(), false);
+
+    const refused = await openPage("/login?code=abc&state=def");
+    refused.push("/login?direct=1");
+    refused.runTimers();
+    assert.equal(refused.isCovered(), false);
+  });
+
+  it("uncovers the page if sign-in stalls", async () => {
+    const page = await openPage("/login?code=abc&state=def");
+    page.runTimers();
+    assert.equal(page.isCovered(), false);
+  });
+
+  it("leaves ?redirect to Mealie, which remembers where to go next", async () => {
+    const page = await openPage("/login?redirect=/g/home/r/soup");
+    assert.equal(page.wentTo, null);
+    assert.equal(page.isCovered(), true);
+  });
+
+  it("signs in again when the service in front of Mealie asks for it", async () => {
+    const expired = await openPage("/g/home", { cookie: SESSION, about: "redirect" });
+    assert.equal(expired.wentTo, "/api/auth/oauth");
+    assert.deepEqual({ ...expired.fetches[0].options }, { redirect: "manual", cache: "no-store" });
+
+    for (const about of [{ defaultGroupSlug: null }, "unreachable"]) {
+      const page = await openPage("/", { cookie: SESSION, about });
+      assert.equal(page.wentTo, null);
+      assert.equal(page.isCovered(), false);
+    }
+  });
+
+  it("stays put when offline", async () => {
+    const page = await openPage("/", { onLine: false });
+    assert.equal(page.wentTo, null);
+    assert.equal(page.fetches.length, 0);
+  });
+
+  it("is added first in <head>, and only when turned on", () => {
+    const html = "<!DOCTYPE html><html><head><title>Mealie</title></head><body></body></html>";
+    assert.doesNotMatch(injectPocketAssets(html, "css", "ui"), /pocket-sign-in/);
+    const out = injectPocketAssets(html, "css", "ui", signInJs);
+    assert.ok(out.includes(`<head><script id="pocket-sign-in">${signInJs}</script><title>`));
+    assert.equal(injectPocketAssets(out, "css", "ui", signInJs), out);
+    assert.doesNotMatch(signInJs, /<\/script/i);
+  });
+
+  it("gives installed apps a new version when it is turned on", async () => {
+    const upstream = http.createServer((req, res) => {
+      const isSw = req.url === "/sw.js";
+      res.writeHead(200, { "Content-Type": isSw ? "application/javascript" : "text/html" });
+      res.end(isSw ? 'precache([{url:"/",revision:"abc123"}])' : "<html><head></head><body></body></html>");
+    });
+    const upstreamUrl = `http://127.0.0.1:${await listen(upstream)}`;
+    const read = async (options) => {
+      const proxy = createProxyServer({ upstreamUrl, cssContent: "a{}", uiJsContent: "1", ...options });
+      const port = await listen(proxy);
+      const sw = (await rawRequest(port, "/sw.js")).body.toString("utf8");
+      const html = (await rawRequest(port, "/", { headers: { accept: "text/html" } })).body.toString("utf8");
+      await close(proxy);
+      return { sw, html };
+    };
+    try {
+      const off = await read({});
+      const on = await read({ signInJs });
+      assert.notEqual(off.sw, on.sw);
+      assert.doesNotMatch(off.html, /pocket-sign-in/);
+      assert.match(on.html, /<head><script id="pocket-sign-in">/);
+    } finally {
+      await close(upstream);
+    }
   });
 });

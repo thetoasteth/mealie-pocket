@@ -11,6 +11,9 @@ services:
       UPSTREAM_URL: "http://mealie:9000"
       DATA_DIR: "/data"
       AI_API_KEY: "${AI_API_KEY:-}"
+      # With both on, the proxy hides Mealie's login page while people are signed in.
+      OIDC_AUTH_ENABLED: "${OIDC_AUTH_ENABLED:-false}"
+      OIDC_AUTO_REDIRECT: "${OIDC_AUTO_REDIRECT:-false}"
     volumes:
       - proxy-data:/data
     depends_on:

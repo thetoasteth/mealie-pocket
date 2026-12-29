@@ -4,7 +4,7 @@ WORKDIR /app
 
 RUN mkdir -p /data && chown node:node /data
 
-COPY server.js ingredients.js enrich.js ai-feed.js ai-client.js ai-steps.js meal-types.js prompts.js pocket-ui.js custom.css pockets-edition-dark.svg pockets-edition-light.svg ./
+COPY server.js ingredients.js enrich.js ai-feed.js ai-client.js ai-steps.js meal-types.js prompts.js pocket-ui.js sign-in.js custom.css pockets-edition-dark.svg pockets-edition-light.svg ./
 
 USER node
 
